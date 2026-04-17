@@ -1,0 +1,123 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="application/xhtml+xml; charset=ISO-8859-1" />
+<title>ZDBM_MF_MANEJO_DE_DESC</title>
+<style type="text/css">
+.code{ font-family:"Courier New", Courier, monospace; color:#000; font-size:14px; background-color:#F2F4F7 }
+  .codeComment {font-family:"Courier New", Courier, monospace; color:#0000F0; font-size:14px; background-color:#F2F4F7 }
+  .normalBold{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; font-weight:800 }
+  .normalBoldLarge{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+</style>
+<style type="text/css">
+  .normal{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px }
+  .footer{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; text-align: center }
+  h2{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+  h3{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:14px; font-weight:800 }
+  .outerTable{
+   background-color:#E0E7ED;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-right-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+  .innerTable{
+   background-color:#F2F4F7;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-bottom-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+</style>
+</head>
+<body>
+<table class="outerTable">
+  <tr class="normalBoldLarge">
+     <td><h2>Code listing for function ZDBM_MF_MANEJO_DE_DESC</h2>
+<h3> Description: Manejo de descuentos DBM</h3></td>
+   </tr>
+  <tr>
+     <td>
+     <table class="innerTable">
+       <tr>
+          <td>
+   <div class="code">
+FUNCTION zdbm_mf_manejo_de_desc.<br />
+   </div>
+   <div class="codeComment">
+*"----------------------------------------------------------------------<br />
+*"*"Interfase local<br />
+*"  IMPORTING<br />
+*"     VALUE(PI_PEDIDO) TYPE  VBELN<br />
+*"     VALUE(PT_POSICIONES) TYPE  ZDBM_TT_00022<br />
+*"  EXPORTING<br />
+*"     VALUE(PE_MENSAJE) TYPE  CHAR200<br />
+*"     VALUE(PE_TIPO) TYPE  CHAR1<br />
+*"     VALUE(RETURN) TYPE  ZDBM_TT_00023<br />
+*"----------------------------------------------------------------------<br />
+*&---------------------------------------------------------------------*<br />
+*&                    HISTORIAL DE MODIFICACIONES<br />
+*&---------------------------------------------------------------------*<br />
+*& Autor       : Equipo Dev Plusap<br />
+*& Marca       : @0001<br />
+*& Descripción : Incidente descuento manual Taller - No se refleja el<br />
+*&               descuento en las posiciones.<br />
+*&---------------------------------------------------------------------*<br />
+
+<div class="codeComment">*       <a href ="global-zdbm_mf_manejo_de_desc.html">Global data declarations</a></div><br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;"GIEMCHICAS&nbsp;TK#112873&nbsp;20250724&nbsp;Cambios&nbsp;ZDBM_MF_MANEJO_DE_DESC&nbsp;AUTO&nbsp;Hugo&nbsp;López&nbsp;I<br />
+&nbsp;&nbsp;DATA:&nbsp;e_flag&nbsp;TYPE&nbsp;i.&nbsp;"bandera&nbsp;para&nbsp;validación&nbsp;de&nbsp;status&nbsp;de&nbsp;pedido.<br />
+&nbsp;&nbsp;"GIEMCHICAS&nbsp;TK#112873&nbsp;20250724&nbsp;Cambios&nbsp;ZDBM_MF_MANEJO_DE_DESC&nbsp;AUTO&nbsp;Hugo&nbsp;López&nbsp;F<br />
+<br />
+&nbsp;&nbsp;PERFORM&nbsp;f01_valida_parameter&nbsp;TABLES&nbsp;pt_posiciones<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;USING&nbsp;pi_pedido<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CHANGING&nbsp;pe_mensaje&nbsp;pe_tipo.<br />
+&nbsp;&nbsp;"GIEMCHICAS&nbsp;TK#112873&nbsp;20250724&nbsp;Cambios&nbsp;ZDBM_MF_MANEJO_DE_DESC&nbsp;AUTO&nbsp;Hugo&nbsp;López&nbsp;I<br />
+&nbsp;&nbsp;CLEAR&nbsp;e_flag.<br />
+&nbsp;&nbsp;PERFORM&nbsp;f01_validacion_status_pedido&nbsp;USING&nbsp;pi_pedido&nbsp;CHANGING&nbsp;pe_mensaje&nbsp;pe_tipo&nbsp;e_flag.<br />
+<br />
+&nbsp;&nbsp;IF&nbsp;pe_mensaje&nbsp;IS&nbsp;INITIAL&nbsp;OR&nbsp;pe_tipo&nbsp;IS&nbsp;INITIAL&nbsp;OR&nbsp;e_flag&nbsp;EQ&nbsp;1.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;"GIEMCHICAS&nbsp;TK#112873&nbsp;20250724&nbsp;Cambios&nbsp;ZDBM_MF_MANEJO_DE_DESC&nbsp;AUTO&nbsp;Hugo&nbsp;López&nbsp;F<br />
+&nbsp;&nbsp;&nbsp;&nbsp;PERFORM&nbsp;valida_autorizacion&nbsp;CHANGING&nbsp;pe_mensaje&nbsp;pe_tipo.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;IF&nbsp;pe_tipo&nbsp;=&nbsp;'E'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;EXIT.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;ENDIF.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;PERFORM&nbsp;&nbsp;f02_valida_data&nbsp;TABLES&nbsp;pt_posiciones&nbsp;return<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;USING&nbsp;pi_pedido<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CHANGING&nbsp;pe_mensaje&nbsp;pe_tipo.<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;PERFORM&nbsp;f03_recalculo_precios&nbsp;USING&nbsp;pi_pedido<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pt_posiciones[]<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CHANGING&nbsp;pe_mensaje&nbsp;pe_tipo.<br />
+<br />
+&nbsp;&nbsp;ENDIF.<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+ENDFUNCTION.<br />
+            </div>
+          </td>
+        </tr>
+      </table>
+      </td>
+      </tr>
+   <tr>
+<td class="footer"></td>
+   </tr>
+</table>
+</body>
+</html>

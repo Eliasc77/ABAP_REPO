@@ -1,0 +1,145 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="application/xhtml+xml; charset=ISO-8859-1" />
+<title>ZFIR0001</title>
+<style type="text/css">
+.code{ font-family:"Courier New", Courier, monospace; color:#000; font-size:14px; background-color:#F2F4F7 }
+  .codeComment {font-family:"Courier New", Courier, monospace; color:#0000F0; font-size:14px; background-color:#F2F4F7 }
+  .normalBold{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; font-weight:800 }
+  .normalBoldLarge{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+</style>
+<style type="text/css">
+  .normal{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px }
+  .footer{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; text-align: center }
+  h2{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+  h3{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:14px; font-weight:800 }
+  .outerTable{
+   background-color:#E0E7ED;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-right-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+  .innerTable{
+   background-color:#F2F4F7;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-bottom-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+</style>
+</head>
+<body>
+<table class="outerTable">
+  <tr class="normalBoldLarge">
+     <td><h2>Code listing for: ZFIR0001</h2>
+<h3> Description: Reporte de Estados Financieros</h3></td>
+   </tr>
+  <tr>
+     <td>
+     <table class="innerTable">
+       <tr>
+          <td>
+   <div class="codeComment">
+*&---------------------------------------------------------------------*<br />
+*&&nbsp;Report&nbsp;ZFIR0001<br />
+*&---------------------------------------------------------------------*<br />
+*&<br />
+*&---------------------------------------------------------------------*<br />
+*&&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;HISTORIAL&nbsp;DE&nbsp;MODIFICACIONES<br />
+*&---------------------------------------------------------------------*<br />
+*&&nbsp;Marca&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;@0001<br />
+*&&nbsp;Descripción&nbsp;:&nbsp;Se&nbsp;comenta&nbsp;la&nbsp;validación&nbsp;existente&nbsp;para&nbsp;la&nbsp;visualización<br />
+*&&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;del&nbsp;campo&nbsp;"IMP.&nbsp;SOBRE&nbsp;LA&nbsp;RENTA".<br />
+*&---------------------------------------------------------------------*<br />
+*&&nbsp;Marca&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;@0002<br />
+*&&nbsp;Descripción&nbsp;:&nbsp;Corregir&nbsp;Rubros&nbsp;que&nbsp;no&nbsp;salen&nbsp;en&nbsp;reporte<br />
+*&---------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+REPORT zfir0001.<br />
+<br />
+<br />
+include <a href ="ZFIR0001_TOP.html">zfir0001_top</a>.<br />
+include <a href ="ZFIR0001_CLA.html">zfir0001_cla</a>.<br />
+include <a href ="ZFIR0001_SEL.html">zfir0001_sel</a>.<br />
+include <a href ="ZFIR0001_MAI.html">zfir0001_mai</a>.<br />
+include <a href ="ZFIR0001_F01.html">zfir0001_f01</a>.  "__Cambios en el patrimonio<br />
+include <a href ="ZFIR0001_F02.html">zfir0001_f02</a>.  "__Balance General<br />
+include <a href ="ZFIR0001_F03.html">zfir0001_f03</a>.  "__Estado de resultados<br />
+include <a href ="ZFIR0001_F04.html">zfir0001_f04</a>.  "__Integraciones<br />
+include <a href ="ZFIR0001_PBO.html">zfir0001_pbo</a>.<br />
+include <a href ="ZFIR0001_PAI.html">zfir0001_pai</a>.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*Text&nbsp;elements<br />
+*----------------------------------------------------------<br />
+*&nbsp;021&nbsp;Reporte&nbsp;ALV<br />
+*&nbsp;022&nbsp;Ruta&nbsp;de&nbsp;decarga:<br />
+*&nbsp;023&nbsp;Infrascrito<br />
+*&nbsp;024&nbsp;Sin&nbsp;Infrascrito&nbsp;2&nbsp;firmas<br />
+*&nbsp;025&nbsp;Sin&nbsp;Infrascrito&nbsp;1&nbsp;firma<br />
+*&nbsp;026&nbsp;Firmas&nbsp;por&nbsp;página<br />
+*&nbsp;B01&nbsp;Parámetros&nbsp;de&nbsp;selección<br />
+*&nbsp;B02&nbsp;Tipo&nbsp;de&nbsp;reporte<br />
+*&nbsp;B03&nbsp;Descarga<br />
+*&nbsp;E01&nbsp;La&nbsp;sociedad:&nbsp;&1&nbsp;no&nbsp;existe.<br />
+*&nbsp;E02&nbsp;Por&nbsp;favor,&nbsp;ingrese&nbsp;el&nbsp;periodo&nbsp;comparativo&nbsp;para&nbsp;continuar<br />
+*&nbsp;E03&nbsp;Por&nbsp;favor,&nbsp;ingrese&nbsp;el&nbsp;año&nbsp;comparativo.<br />
+*&nbsp;RS1&nbsp;Resultado&nbsp;del&nbsp;ejercicio<br />
+*&nbsp;T01&nbsp;Estado&nbsp;de&nbsp;cambios&nbsp;en&nbsp;el&nbsp;Patrimonio<br />
+*&nbsp;T02&nbsp;Expresado&nbsp;en&nbsp;dólares&nbsp;de&nbsp;los&nbsp;Estados&nbsp;Unidos&nbsp;de&nbsp;América<br />
+*&nbsp;T03&nbsp;Al&nbsp;&&nbsp;de&nbsp;&&nbsp;de&nbsp;&<br />
+*&nbsp;T04&nbsp;Saldos&nbsp;al&nbsp;&<br />
+*&nbsp;T06&nbsp;Estado&nbsp;de&nbsp;Cambios&nbsp;en&nbsp;el&nbsp;Patrimonio<br />
+*&nbsp;UP1&nbsp;Pérdida&nbsp;neta&nbsp;del&nbsp;ejercicio<br />
+*&nbsp;UT1&nbsp;Utilidad&nbsp;neta&nbsp;del&nbsp;ejercicio<br />
+<br />
+<br />
+*Selection&nbsp;texts<br />
+*----------------------------------------------------------<br />
+*&nbsp;P_ACOMP&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Año&nbsp;de&nbsp;comparación<br />
+*&nbsp;P_AINFO&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Año&nbsp;del&nbsp;informe<br />
+*&nbsp;P_IMPR&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Impresión<br />
+*&nbsp;P_LOGO&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Incluir&nbsp;Logo<br />
+*&nbsp;P_R2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Cambios&nbsp;en&nbsp;el&nbsp;patrimonio<br />
+*&nbsp;P_R3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Balance&nbsp;General<br />
+*&nbsp;P_R3_1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Integración<br />
+*&nbsp;P_R4&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Estado&nbsp;de&nbsp;resultados<br />
+*&nbsp;S_BUKRS&nbsp;D&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.<br />
+*&nbsp;S_PCOMP&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Períodos&nbsp;de&nbsp;Comparación<br />
+*&nbsp;S_PINFO&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Períodos&nbsp;del&nbsp;Informe<br />
+<br />
+<br />
+*Messages<br />
+*----------------------------------------------------------<br />
+*<br />
+*&nbsp;Message&nbsp;class:&nbsp;00<br />
+*208&nbsp;&nbsp;&nbsp;&<br />
+*<br />
+*&nbsp;Message&nbsp;class:&nbsp;Hard&nbsp;coded<br />
+*&nbsp;&nbsp;&nbsp;No&nbsp;se&nbsp;generaron&nbsp;las&nbsp;cuentas&nbsp;contables&nbsp;para&nbsp;el&nbsp;reporte.<br />
+            </div>
+          </td>
+        </tr>
+      </table>
+      </td>
+      </tr>
+   <tr>
+<td class="footer"></td>
+   </tr>
+</table>
+</body>
+</html>

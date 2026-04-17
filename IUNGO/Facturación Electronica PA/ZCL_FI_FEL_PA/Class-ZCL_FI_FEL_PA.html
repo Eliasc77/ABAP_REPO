@@ -1,0 +1,485 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="application/xhtml+xml; charset=ISO-8859-1" />
+<title>ZCL_FI_FEL_PA</title>
+<style type="text/css">
+.code{ font-family:"Courier New", Courier, monospace; color:#000; font-size:14px; background-color:#F2F4F7 }
+  .codeComment {font-family:"Courier New", Courier, monospace; color:#0000F0; font-size:14px; background-color:#F2F4F7 }
+  .normalBold{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; font-weight:800 }
+  .normalBoldLarge{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+</style>
+<style type="text/css">
+  .normal{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px }
+  .footer{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; text-align: center }
+  h2{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+  h3{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:14px; font-weight:800 }
+  .outerTable{
+   background-color:#E0E7ED;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-right-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+  .innerTable{
+   background-color:#F2F4F7;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-bottom-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+</style>
+</head>
+<body>
+<table class="outerTable">
+  <tr class="normalBoldLarge">
+     <td><h2>Code listing for class: ZCL_FI_FEL_PA</h2>
+<h3> Description: Facturación Electrónica Panama</h3></td>
+   </tr>
+  <tr>
+     <td>
+     <table class="innerTable">
+       <tr>
+          <td>
+   <div class="codeComment">
+**************************************************************************<br />
+*   Class attributes.                                                    *<br />
+**************************************************************************<br />
+   </div>
+   <div class="code">
+Instantiation: Public<br />
+Message class: <br />
+State: Implemented<br />
+Final Indicator: X<br />
+R/3 Release: 750<br />
+<br />
+   </div>
+   <div class="codeComment">
+**************************************************************************<br />
+*   Public section of class.                                             *<br />
+**************************************************************************<br />
+   </div>
+   <div class="code">
+class ZCL_FI_FEL_PA definition<br />
+&nbsp;&nbsp;public<br />
+&nbsp;&nbsp;final<br />
+&nbsp;&nbsp;create&nbsp;public&nbsp;.<br />
+<br />
+public section.<br />
+<br />
+include structure <a href ="zif_fi_fel_pa /dictionary-zif_fi_fel_pa .html">ZIF_FI_FEL_PA </a>.<br />
+<br />
+&nbsp;&nbsp;aliases&nbsp;GC_CLASS_NAME<br />
+&nbsp;&nbsp;&nbsp;&nbsp;for&nbsp;ZIF_FI_FEL_PA~GC_CLASS_NAME&nbsp;.<br />
+&nbsp;&nbsp;aliases&nbsp;GC_COMPANY_PARTY<br />
+include structure <a href ="zif_fi_fel_pa~gc_company_party /dictionary-zif_fi_fel_pa~gc_company_party .html">ZIF_FI_FEL_PA~GC_COMPANY_PARTY </a>.<br />
+&nbsp;&nbsp;aliases&nbsp;GC_CONST_PROG<br />
+include structure <a href ="zif_fi_fel_pa~gc_const_prog /dictionary-zif_fi_fel_pa~gc_const_prog .html">ZIF_FI_FEL_PA~GC_CONST_PROG </a>.<br />
+&nbsp;&nbsp;aliases&nbsp;GC_DESTINO_OP<br />
+include structure <a href ="zif_fi_fel_pa~gc_destino_op /dictionary-zif_fi_fel_pa~gc_destino_op .html">ZIF_FI_FEL_PA~GC_DESTINO_OP </a>.<br />
+&nbsp;&nbsp;aliases&nbsp;GC_DOMINIO_DGI<br />
+include structure <a href ="zif_fi_fel_pa~gc_dominio_dgi /dictionary-zif_fi_fel_pa~gc_dominio_dgi .html">ZIF_FI_FEL_PA~GC_DOMINIO_DGI </a>.<br />
+&nbsp;&nbsp;aliases&nbsp;GC_EXTRANJERO<br />
+include structure <a href ="zif_fi_fel_pa~gc_extranjero /dictionary-zif_fi_fel_pa~gc_extranjero .html">ZIF_FI_FEL_PA~GC_EXTRANJERO </a>.<br />
+&nbsp;&nbsp;aliases&nbsp;GC_FEL_URLS<br />
+include structure <a href ="zif_fi_fel_pa~gc_fel_urls /dictionary-zif_fi_fel_pa~gc_fel_urls .html">ZIF_FI_FEL_PA~GC_FEL_URLS </a>.<br />
+&nbsp;&nbsp;aliases&nbsp;GC_FEL_XML<br />
+include structure <a href ="zif_fi_fel_pa~gc_fel_xml /dictionary-zif_fi_fel_pa~gc_fel_xml .html">ZIF_FI_FEL_PA~GC_FEL_XML </a>.<br />
+&nbsp;&nbsp;aliases&nbsp;GC_NUC_CODE<br />
+include structure <a href ="zif_fi_fel_pa~gc_nuc_code /dictionary-zif_fi_fel_pa~gc_nuc_code .html">ZIF_FI_FEL_PA~GC_NUC_CODE </a>.<br />
+&nbsp;&nbsp;aliases&nbsp;GC_PAYMENT_TYPE<br />
+include structure <a href ="zif_fi_fel_pa~gc_payment_type /dictionary-zif_fi_fel_pa~gc_payment_type .html">ZIF_FI_FEL_PA~GC_PAYMENT_TYPE </a>.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;"==============================<br />
+&nbsp;&nbsp;&nbsp;&nbsp;"&nbsp;Constantes<br />
+&nbsp;&nbsp;&nbsp;&nbsp;"==============================<br />
+&nbsp;&nbsp;aliases&nbsp;GC_SOURCE<br />
+include structure <a href ="zif_fi_fel_pa~gc_source /dictionary-zif_fi_fel_pa~gc_source .html">ZIF_FI_FEL_PA~GC_SOURCE </a>.<br />
+&nbsp;&nbsp;aliases&nbsp;GC_STATUS_DGI<br />
+include structure <a href ="zif_fi_fel_pa~gc_status_dgi /dictionary-zif_fi_fel_pa~gc_status_dgi .html">ZIF_FI_FEL_PA~GC_STATUS_DGI </a>.<br />
+&nbsp;&nbsp;aliases&nbsp;GC_STATUS_FEL<br />
+include structure <a href ="zif_fi_fel_pa~gc_status_fel /dictionary-zif_fi_fel_pa~gc_status_fel .html">ZIF_FI_FEL_PA~GC_STATUS_FEL </a>.<br />
+&nbsp;&nbsp;aliases&nbsp;GC_SYSID<br />
+include structure <a href ="zif_fi_fel_pa~gc_sysid /dictionary-zif_fi_fel_pa~gc_sysid .html">ZIF_FI_FEL_PA~GC_SYSID </a>.<br />
+&nbsp;&nbsp;aliases&nbsp;GC_TIEMPOPAGO<br />
+include structure <a href ="zif_fi_fel_pa~gc_tiempopago /dictionary-zif_fi_fel_pa~gc_tiempopago .html">ZIF_FI_FEL_PA~GC_TIEMPOPAGO </a>.<br />
+&nbsp;&nbsp;aliases&nbsp;GC_TIMEZONE<br />
+include structure <a href ="zif_fi_fel_pa~gc_timezone /dictionary-zif_fi_fel_pa~gc_timezone .html">ZIF_FI_FEL_PA~GC_TIMEZONE </a>.<br />
+&nbsp;&nbsp;aliases&nbsp;GC_TIPO_DOC<br />
+include structure <a href ="zif_fi_fel_pa~gc_tipo_doc /dictionary-zif_fi_fel_pa~gc_tipo_doc .html">ZIF_FI_FEL_PA~GC_TIPO_DOC </a>.<br />
+&nbsp;&nbsp;aliases&nbsp;ANULAR_DOCUMENTO<br />
+include structure <a href ="zif_fi_fel_pa~anular_documento /dictionary-zif_fi_fel_pa~anular_documento .html">ZIF_FI_FEL_PA~ANULAR_DOCUMENTO </a>.<br />
+&nbsp;&nbsp;aliases&nbsp;EXECUTE_FROM_BTE<br />
+include structure <a href ="zif_fi_fel_pa~execute_from_bte /dictionary-zif_fi_fel_pa~execute_from_bte .html">ZIF_FI_FEL_PA~EXECUTE_FROM_BTE </a>.<br />
+&nbsp;&nbsp;aliases&nbsp;EXECUTE_FROM_MONITOR<br />
+include structure <a href ="zif_fi_fel_pa~execute_from_monitor /dictionary-zif_fi_fel_pa~execute_from_monitor .html">ZIF_FI_FEL_PA~EXECUTE_FROM_MONITOR </a>.<br />
+&nbsp;&nbsp;aliases&nbsp;EXECUTE_FROM_REPROCESS<br />
+include structure <a href ="zif_fi_fel_pa~execute_from_reprocess /dictionary-zif_fi_fel_pa~execute_from_reprocess .html">ZIF_FI_FEL_PA~EXECUTE_FROM_REPROCESS </a>.<br />
+&nbsp;&nbsp;aliases&nbsp;PREVIEW_DOCUMENT<br />
+include structure <a href ="zif_fi_fel_pa~preview_document /dictionary-zif_fi_fel_pa~preview_document .html">ZIF_FI_FEL_PA~PREVIEW_DOCUMENT </a>.<br />
+&nbsp;&nbsp;aliases&nbsp;GTYT_BSEG<br />
+include structure <a href ="zif_fi_fel_pa~gtyt_bseg /dictionary-zif_fi_fel_pa~gtyt_bseg .html">ZIF_FI_FEL_PA~GTYT_BSEG </a>.<br />
+&nbsp;&nbsp;aliases&nbsp;GTYT_BSET<br />
+include structure <a href ="zif_fi_fel_pa~gtyt_bset /dictionary-zif_fi_fel_pa~gtyt_bset .html">ZIF_FI_FEL_PA~GTYT_BSET </a>.<br />
+&nbsp;&nbsp;aliases&nbsp;GTYT_BUKRS<br />
+include structure <a href ="zif_fi_fel_pa~gtyt_bukrs /dictionary-zif_fi_fel_pa~gtyt_bukrs .html">ZIF_FI_FEL_PA~GTYT_BUKRS </a>.<br />
+&nbsp;&nbsp;aliases&nbsp;GTYT_T001Z<br />
+include structure <a href ="zif_fi_fel_pa~gtyt_t001z /dictionary-zif_fi_fel_pa~gtyt_t001z .html">ZIF_FI_FEL_PA~GTYT_T001Z </a>.<br />
+&nbsp;&nbsp;aliases&nbsp;GTY_ADRC<br />
+include structure <a href ="zif_fi_fel_pa~gty_adrc /dictionary-zif_fi_fel_pa~gty_adrc .html">ZIF_FI_FEL_PA~GTY_ADRC </a>.<br />
+&nbsp;&nbsp;aliases&nbsp;GTY_BKPF<br />
+include structure <a href ="zif_fi_fel_pa~gty_bkpf /dictionary-zif_fi_fel_pa~gty_bkpf .html">ZIF_FI_FEL_PA~GTY_BKPF </a>.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;"==============================<br />
+&nbsp;&nbsp;&nbsp;&nbsp;"&nbsp;Tipos&nbsp;FI&nbsp;/&nbsp;contables<br />
+&nbsp;&nbsp;&nbsp;&nbsp;"==============================<br />
+&nbsp;&nbsp;aliases&nbsp;GTY_BSEG<br />
+include structure <a href ="zif_fi_fel_pa~gty_bseg /dictionary-zif_fi_fel_pa~gty_bseg .html">ZIF_FI_FEL_PA~GTY_BSEG </a>.<br />
+&nbsp;&nbsp;aliases&nbsp;GTY_CANCEL_REQUEST<br />
+include structure <a href ="zif_fi_fel_pa~gty_cancel_request /dictionary-zif_fi_fel_pa~gty_cancel_request .html">ZIF_FI_FEL_PA~GTY_CANCEL_REQUEST </a>.<br />
+&nbsp;&nbsp;aliases&nbsp;GTY_CANCEL_RESPONSE<br />
+include structure <a href ="zif_fi_fel_pa~gty_cancel_response /dictionary-zif_fi_fel_pa~gty_cancel_response .html">ZIF_FI_FEL_PA~GTY_CANCEL_RESPONSE </a>.<br />
+&nbsp;&nbsp;aliases&nbsp;GTY_DOC_FE_PA<br />
+include structure <a href ="zif_fi_fel_pa~gty_doc_fe_pa /dictionary-zif_fi_fel_pa~gty_doc_fe_pa .html">ZIF_FI_FEL_PA~GTY_DOC_FE_PA </a>.<br />
+&nbsp;&nbsp;aliases&nbsp;GTY_FEL_BUYER<br />
+include structure <a href ="zif_fi_fel_pa~gty_fel_buyer /dictionary-zif_fi_fel_pa~gty_fel_buyer .html">ZIF_FI_FEL_PA~GTY_FEL_BUYER </a>.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;"==============================<br />
+&nbsp;&nbsp;&nbsp;&nbsp;"&nbsp;Configuraciones<br />
+&nbsp;&nbsp;&nbsp;&nbsp;"==============================<br />
+&nbsp;&nbsp;aliases&nbsp;GTY_FEL_CONFIG<br />
+include structure <a href ="zif_fi_fel_pa~gty_fel_config /dictionary-zif_fi_fel_pa~gty_fel_config .html">ZIF_FI_FEL_PA~GTY_FEL_CONFIG </a>.<br />
+&nbsp;&nbsp;aliases&nbsp;GTY_FEL_CONFIG_XML<br />
+include structure <a href ="zif_fi_fel_pa~gty_fel_config_xml /dictionary-zif_fi_fel_pa~gty_fel_config_xml .html">ZIF_FI_FEL_PA~GTY_FEL_CONFIG_XML </a>.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;"==============================<br />
+&nbsp;&nbsp;&nbsp;&nbsp;"&nbsp;Tipos&nbsp;FEL&nbsp;(documento)<br />
+&nbsp;&nbsp;&nbsp;&nbsp;"==============================<br />
+&nbsp;&nbsp;aliases&nbsp;GTY_FEL_PA<br />
+include structure <a href ="zif_fi_fel_pa~gty_fel_pa /dictionary-zif_fi_fel_pa~gty_fel_pa .html">ZIF_FI_FEL_PA~GTY_FEL_PA </a>.<br />
+&nbsp;&nbsp;aliases&nbsp;GTY_FEL_RESPONSE<br />
+include structure <a href ="zif_fi_fel_pa~gty_fel_response /dictionary-zif_fi_fel_pa~gty_fel_response .html">ZIF_FI_FEL_PA~GTY_FEL_RESPONSE </a>.<br />
+&nbsp;&nbsp;aliases&nbsp;GTY_GET_DOCUMENT_RESPONSE<br />
+include structure <a href ="zif_fi_fel_pa~gty_get_document_response /dictionary-zif_fi_fel_pa~gty_get_document_response .html">ZIF_FI_FEL_PA~GTY_GET_DOCUMENT_RESPONSE </a>.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;"==============================<br />
+&nbsp;&nbsp;&nbsp;&nbsp;"&nbsp;Tipos&nbsp;numeración&nbsp;/&nbsp;FEL&nbsp;backend<br />
+&nbsp;&nbsp;&nbsp;&nbsp;"==============================<br />
+&nbsp;&nbsp;aliases&nbsp;GTY_IDCN_BOMA<br />
+include structure <a href ="zif_fi_fel_pa~gty_idcn_boma /dictionary-zif_fi_fel_pa~gty_idcn_boma .html">ZIF_FI_FEL_PA~GTY_IDCN_BOMA </a>.<br />
+&nbsp;&nbsp;aliases&nbsp;GTY_IDCN_LOMA<br />
+include structure <a href ="zif_fi_fel_pa~gty_idcn_loma /dictionary-zif_fi_fel_pa~gty_idcn_loma .html">ZIF_FI_FEL_PA~GTY_IDCN_LOMA </a>.<br />
+&nbsp;&nbsp;aliases&nbsp;GTY_KNB1<br />
+include structure <a href ="zif_fi_fel_pa~gty_knb1 /dictionary-zif_fi_fel_pa~gty_knb1 .html">ZIF_FI_FEL_PA~GTY_KNB1 </a>.<br />
+&nbsp;&nbsp;aliases&nbsp;GTY_MARA_TEXT<br />
+include structure <a href ="zif_fi_fel_pa~gty_mara_text /dictionary-zif_fi_fel_pa~gty_mara_text .html">ZIF_FI_FEL_PA~GTY_MARA_TEXT </a>.<br />
+&nbsp;&nbsp;aliases&nbsp;GTY_RUC_RESPONSE<br />
+include structure <a href ="zif_fi_fel_pa~gty_ruc_response /dictionary-zif_fi_fel_pa~gty_ruc_response .html">ZIF_FI_FEL_PA~GTY_RUC_RESPONSE </a>.<br />
+&nbsp;&nbsp;aliases&nbsp;GTY_SHARED_INFO_FULL<br />
+include structure <a href ="zif_fi_fel_pa~gty_shared_info_full /dictionary-zif_fi_fel_pa~gty_shared_info_full .html">ZIF_FI_FEL_PA~GTY_SHARED_INFO_FULL </a>.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;"==============================<br />
+&nbsp;&nbsp;&nbsp;&nbsp;"&nbsp;Tipos&nbsp;base&nbsp;/&nbsp;organizativos<br />
+&nbsp;&nbsp;&nbsp;&nbsp;"==============================<br />
+&nbsp;&nbsp;aliases&nbsp;GTY_SOURCE<br />
+include structure <a href ="zif_fi_fel_pa~gty_source /dictionary-zif_fi_fel_pa~gty_source .html">ZIF_FI_FEL_PA~GTY_SOURCE </a>.<br />
+&nbsp;&nbsp;aliases&nbsp;GTY_T001<br />
+include structure <a href ="zif_fi_fel_pa~gty_t001 /dictionary-zif_fi_fel_pa~gty_t001 .html">ZIF_FI_FEL_PA~GTY_T001 </a>.<br />
+&nbsp;&nbsp;aliases&nbsp;GTY_T001Z<br />
+include structure <a href ="zif_fi_fel_pa~gty_t001z /dictionary-zif_fi_fel_pa~gty_t001z .html">ZIF_FI_FEL_PA~GTY_T001Z </a>.<br />
+&nbsp;&nbsp;aliases&nbsp;GTY_T003_I<br />
+include structure <a href ="zif_fi_fel_pa~gty_t003_i /dictionary-zif_fi_fel_pa~gty_t003_i .html">ZIF_FI_FEL_PA~GTY_T003_I </a>.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;"==============================<br />
+&nbsp;&nbsp;&nbsp;&nbsp;"&nbsp;Tipos&nbsp;a&nbsp;Deserializar<br />
+&nbsp;&nbsp;&nbsp;&nbsp;"==============================<br />
+&nbsp;&nbsp;aliases&nbsp;GTY_TOKEN_REQUEST<br />
+include structure <a href ="zif_fi_fel_pa~gty_token_request /dictionary-zif_fi_fel_pa~gty_token_request .html">ZIF_FI_FEL_PA~GTY_TOKEN_REQUEST </a>.<br />
+&nbsp;&nbsp;aliases&nbsp;GTY_TOKEN_RESPONSE<br />
+include structure <a href ="zif_fi_fel_pa~gty_token_response /dictionary-zif_fi_fel_pa~gty_token_response .html">ZIF_FI_FEL_PA~GTY_TOKEN_RESPONSE </a>.<br />
+<br />
+&nbsp;&nbsp;data&nbsp;MS_POST_XML&nbsp;type&nbsp;STRING&nbsp;.<br />
+&nbsp;&nbsp;data&nbsp;MV_IS_DEV_MODE&nbsp;type&nbsp;BOOL&nbsp;.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*    ALIASES get_pdf_b64<br />
+*      FOR zif_fi_fel_pa~get_pdf_b64.<br />
+   </div>
+   <div class="code">
+methods <a href ="public_methods/CONSTRUCTOR.html">CONSTRUCTOR </a>.<br />
+methods <a href ="public_methods/GET_TOKEN.html">GET_TOKEN</a>.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;returning<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;value(RV_TOKEN)&nbsp;type&nbsp;STRING<br />
+&nbsp;&nbsp;&nbsp;&nbsp;raising<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ZCX_FI_FEL_PA&nbsp;.<br />
+methods <a href ="public_methods/GET_RUC_INFO.html">GET_RUC_INFO</a>.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;importing<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IV_TOKEN&nbsp;type&nbsp;STRING<br />
+&nbsp;&nbsp;&nbsp;&nbsp;returning<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;value(RV_DV_RUC)&nbsp;type&nbsp;STRING<br />
+&nbsp;&nbsp;&nbsp;&nbsp;raising<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ZCX_FI_FEL_PA&nbsp;.<br />
+methods <a href ="public_methods/GENERATE_CUFE_ASCII.html">GENERATE_CUFE_ASCII</a>.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;importing<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IV_TEXT&nbsp;type&nbsp;STRING<br />
+&nbsp;&nbsp;&nbsp;&nbsp;returning<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;value(RV_CUFE)&nbsp;type&nbsp;STRING&nbsp;.<br />
+methods <a href ="public_methods/GENERATE_DV_CUFE.html">GENERATE_DV_CUFE</a>.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;importing<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IV_CUFE&nbsp;type&nbsp;STRING<br />
+&nbsp;&nbsp;&nbsp;&nbsp;returning<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;value(RV_DV)&nbsp;type&nbsp;STRING<br />
+&nbsp;&nbsp;&nbsp;&nbsp;raising<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ZCX_FI_FEL_PA&nbsp;.<br />
+methods <a href ="public_methods/PREVIEW_XML.html">PREVIEW_XML</a>.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;returning<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;value(RV_XML)&nbsp;type&nbsp;STRING<br />
+&nbsp;&nbsp;&nbsp;&nbsp;raising<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ZCX_FI_FEL_PA&nbsp;.<br />
+methods <a href ="public_methods/GET_DOCUMENT.html">GET_DOCUMENT</a>.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;importing<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IV_BUKRS&nbsp;type&nbsp;BUKRS<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IV_BELNR&nbsp;type&nbsp;BELNR_D<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IV_GJAHR&nbsp;type&nbsp;GJAHR<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IV_FORMAT&nbsp;type&nbsp;STRING&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"_&nbsp;XML&nbsp;/&nbsp;HTML&nbsp;/&nbsp;PDF<br />
+&nbsp;&nbsp;&nbsp;&nbsp;returning<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;value(RV_DOCUMENT)&nbsp;type&nbsp;STRING<br />
+&nbsp;&nbsp;&nbsp;&nbsp;raising<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ZCX_FI_FEL_PA&nbsp;.<br />
+methods <a href ="public_methods/GET_SHARED_INFO.html">GET_SHARED_INFO</a>.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;importing<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IV_CUFE&nbsp;type&nbsp;STRING<br />
+&nbsp;&nbsp;&nbsp;&nbsp;returning<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;value(RS_RESPONSE)&nbsp;type&nbsp;GTY_SHARED_INFO_FULL<br />
+&nbsp;&nbsp;&nbsp;&nbsp;raising<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ZCX_FI_FEL_PA&nbsp;.<br />
+   </div>
+   <div class="codeComment">
+*        iv_cufe         TYPE string<br />
+   </div>
+   <div class="code">
+methods <a href ="public_methods/UPDATE_DGI_STATUS.html">UPDATE_DGI_STATUS</a>.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;importing<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IV_BUKRS&nbsp;type&nbsp;BUKRS<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IV_BELNR&nbsp;type&nbsp;BELNR_D<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IV_GJAHR&nbsp;type&nbsp;GJAHR<br />
+&nbsp;&nbsp;&nbsp;&nbsp;exporting<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ES_LOG_DOCFE_PA&nbsp;type&nbsp;ZFI_T_DOCFE_PA<br />
+&nbsp;&nbsp;&nbsp;&nbsp;CHANGING<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CT_RETURN&nbsp;type&nbsp;BAPIRET2_T<br />
+&nbsp;&nbsp;&nbsp;&nbsp;raising<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ZCX_FI_FEL_PA&nbsp;.<br />
+<br />
+   </div>
+   <div class="codeComment">
+**************************************************************************<br />
+*   Private section of class.                                            *<br />
+**************************************************************************<br />
+   </div>
+   <div class="code">
+private section.<br />
+<br />
+&nbsp;&nbsp;class-data&nbsp;MV_AUTH_TOKEN&nbsp;type&nbsp;STRING&nbsp;.<br />
+&nbsp;&nbsp;class-data&nbsp;MV_EXPIRE_AT&nbsp;type&nbsp;TIMESTAMPL&nbsp;.<br />
+&nbsp;&nbsp;data&nbsp;MV_PREVIEW&nbsp;type&nbsp;ABAP_BOOL&nbsp;.<br />
+&nbsp;&nbsp;data&nbsp;MV_SOURCE&nbsp;type&nbsp;GTY_SOURCE&nbsp;.<br />
+&nbsp;&nbsp;data&nbsp;MV_BUKRS&nbsp;type&nbsp;BUKRS&nbsp;.<br />
+&nbsp;&nbsp;data&nbsp;MV_BELNR&nbsp;type&nbsp;BELNR_D&nbsp;.<br />
+&nbsp;&nbsp;data&nbsp;MV_GJAHR&nbsp;type&nbsp;GJAHR&nbsp;.<br />
+&nbsp;&nbsp;data&nbsp;MS_FEL_PANAMA&nbsp;type&nbsp;GTY_FEL_PA&nbsp;.<br />
+&nbsp;&nbsp;data&nbsp;MS_BKPF&nbsp;type&nbsp;GTY_BKPF&nbsp;.<br />
+&nbsp;&nbsp;data&nbsp;MS_BSEG&nbsp;type&nbsp;GTY_BSEG&nbsp;.<br />
+&nbsp;&nbsp;data&nbsp;MS_KNB1&nbsp;type&nbsp;GTY_KNB1&nbsp;.<br />
+&nbsp;&nbsp;data&nbsp;MS_BUYER&nbsp;type&nbsp;GTY_FEL_BUYER&nbsp;.<br />
+&nbsp;&nbsp;data&nbsp;MS_T001&nbsp;type&nbsp;GTY_T001&nbsp;.<br />
+&nbsp;&nbsp;data&nbsp;MS_T003_I&nbsp;type&nbsp;GTY_T003_I&nbsp;.<br />
+&nbsp;&nbsp;data&nbsp;MS_IDCN_BOMA&nbsp;type&nbsp;GTY_IDCN_BOMA&nbsp;.<br />
+&nbsp;&nbsp;data&nbsp;MS_IDCN_LOMA&nbsp;type&nbsp;GTY_IDCN_LOMA&nbsp;.<br />
+&nbsp;&nbsp;data&nbsp;MS_ADRC&nbsp;type&nbsp;GTY_ADRC&nbsp;.<br />
+&nbsp;&nbsp;data&nbsp;MS_LOG_DOCFE_PA&nbsp;type&nbsp;ZFI_T_DOCFE_PA&nbsp;.<br />
+&nbsp;&nbsp;data&nbsp;MT_BSEG&nbsp;type&nbsp;GTYT_BSEG&nbsp;.<br />
+&nbsp;&nbsp;data&nbsp;MT_T001Z&nbsp;type&nbsp;GTYT_T001Z&nbsp;.<br />
+&nbsp;&nbsp;data:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;mt_mara&nbsp;&nbsp;TYPE&nbsp;STANDARD&nbsp;TABLE&nbsp;OF&nbsp;gty_mara_text&nbsp;.<br />
+&nbsp;&nbsp;data:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;mt_feltax&nbsp;TYPE&nbsp;STANDARD&nbsp;TABLE&nbsp;OF&nbsp;zfi_t_feltax_pa&nbsp;.<br />
+&nbsp;&nbsp;data&nbsp;MS_FEL_CONFIG_XML&nbsp;type&nbsp;GTY_FEL_CONFIG_XML&nbsp;.<br />
+&nbsp;&nbsp;data&nbsp;MS_FEL_CONFIG&nbsp;type&nbsp;GTY_FEL_CONFIG&nbsp;.<br />
+&nbsp;&nbsp;data&nbsp;MS_FEL_RESPONSE&nbsp;type&nbsp;GTY_FEL_RESPONSE&nbsp;.<br />
+&nbsp;&nbsp;data&nbsp;MS_T_TIPORECEPTOR&nbsp;type&nbsp;ZFI_T_TIPREC_PA&nbsp;.<br />
+&nbsp;&nbsp;data&nbsp;MR_BUKRS_ACTIVO&nbsp;type&nbsp;GTYT_BUKRS&nbsp;.<br />
+&nbsp;&nbsp;data:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;mt_t_uomfel&nbsp;TYPE&nbsp;STANDARD&nbsp;TABLE&nbsp;OF&nbsp;zfi_t_uomfel_pa&nbsp;.<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;"============================================================<br />
+&nbsp;&nbsp;&nbsp;&nbsp;"&nbsp;Proceso&nbsp;FEL<br />
+&nbsp;&nbsp;&nbsp;&nbsp;"============================================================<br />
+methods <a href ="private_methods/PROCESS_FEL_DOCUMENT.html">PROCESS_FEL_DOCUMENT</a>.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;raising<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ZCX_FI_FEL_PA&nbsp;.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;"============================================================<br />
+&nbsp;&nbsp;&nbsp;&nbsp;"&nbsp;Validaciones<br />
+&nbsp;&nbsp;&nbsp;&nbsp;"============================================================<br />
+methods <a href ="private_methods/VALIDATE_ENTRIES.html">VALIDATE_ENTRIES</a>.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;raising<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ZCX_FI_FEL_PA&nbsp;.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;"============================================================<br />
+&nbsp;&nbsp;&nbsp;&nbsp;"&nbsp;Lectura&nbsp;de&nbsp;datos&nbsp;FI&nbsp;/&nbsp;Maestro<br />
+&nbsp;&nbsp;&nbsp;&nbsp;"============================================================<br />
+methods <a href ="private_methods/CLEAR_CONTEXT.html">CLEAR_CONTEXT </a>.<br />
+methods <a href ="private_methods/READ_DATA.html">READ_DATA</a>.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;raising<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ZCX_FI_FEL_PA&nbsp;.<br />
+methods <a href ="private_methods/READ_CUSTOM_DATA.html">READ_CUSTOM_DATA</a>.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;raising<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ZCX_FI_FEL_PA&nbsp;.<br />
+methods <a href ="private_methods/READ_FI_DOCUMENT.html">READ_FI_DOCUMENT</a>.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;raising<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ZCX_FI_FEL_PA&nbsp;.<br />
+methods <a href ="private_methods/READ_HEAD_DATA.html">READ_HEAD_DATA</a>.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;raising<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ZCX_FI_FEL_PA&nbsp;.<br />
+methods <a href ="private_methods/READ_BUYER_DATA.html">READ_BUYER_DATA </a>.<br />
+methods <a href ="private_methods/READ_COMPANY_DATA.html">READ_COMPANY_DATA </a>.<br />
+methods <a href ="private_methods/READ_ITEMS.html">READ_ITEMS </a>.<br />
+methods <a href ="private_methods/LOAD_CONFIG.html">LOAD_CONFIG </a>.<br />
+   </div>
+   <div class="codeComment">
+* read_tax_data,<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;&nbsp;&nbsp;"============================================================<br />
+&nbsp;&nbsp;&nbsp;&nbsp;"&nbsp;Construcción&nbsp;estructura&nbsp;FEL<br />
+&nbsp;&nbsp;&nbsp;&nbsp;"============================================================<br />
+methods <a href ="private_methods/BUILD_FEL_STRUCTURE.html">BUILD_FEL_STRUCTURE</a>.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;raising<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ZCX_FI_FEL_PA&nbsp;.<br />
+methods <a href ="private_methods/BUILD_HEADER.html">BUILD_HEADER</a>.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;raising<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ZCX_FI_FEL_PA&nbsp;.<br />
+methods <a href ="private_methods/BUILD_SELLER.html">BUILD_SELLER</a>.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;raising<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ZCX_FI_FEL_PA&nbsp;.<br />
+methods <a href ="private_methods/BUILD_BUYER.html">BUILD_BUYER</a>.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;raising<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ZCX_FI_FEL_PA&nbsp;.<br />
+methods <a href ="private_methods/BUILD_ITEMS.html">BUILD_ITEMS</a>.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;raising<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ZCX_FI_FEL_PA&nbsp;.<br />
+methods <a href ="private_methods/BUILD_TOTALS.html">BUILD_TOTALS</a>.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;raising<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ZCX_FI_FEL_PA&nbsp;.<br />
+methods <a href ="private_methods/BUILD_PAYMENTS.html">BUILD_PAYMENTS</a>.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;raising<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ZCX_FI_FEL_PA&nbsp;.<br />
+methods <a href ="private_methods/BUILD_ADDITIONAL_INFO.html">BUILD_ADDITIONAL_INFO</a>.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;raising<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ZCX_FI_FEL_PA&nbsp;.<br />
+   </div>
+   <div class="codeComment">
+*METHOD build_payments_add_document_info.<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;&nbsp;&nbsp;"============================================================<br />
+&nbsp;&nbsp;&nbsp;&nbsp;"&nbsp;Utilitarios&nbsp;/&nbsp;Cálculos&nbsp;técnicos<br />
+&nbsp;&nbsp;&nbsp;&nbsp;"============================================================<br />
+methods <a href ="private_methods/GENERATE_RANDOM_NUMBER.html">GENERATE_RANDOM_NUMBER</a>.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;importing<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IV_NUMERO_DF&nbsp;type&nbsp;I<br />
+&nbsp;&nbsp;&nbsp;&nbsp;returning<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;value(RV_RANDOM)&nbsp;type&nbsp;I&nbsp;.<br />
+methods <a href ="private_methods/GENERATE_NUMDF.html">GENERATE_NUMDF</a>.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;returning<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;value(RV_DF)&nbsp;type&nbsp;ZFI_T_DOCFE_PA-NUMDF<br />
+&nbsp;&nbsp;&nbsp;&nbsp;raising<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ZCX_FI_FEL_PA&nbsp;.<br />
+methods <a href ="private_methods/SEND_DOCUMENT.html">SEND_DOCUMENT</a>.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;raising<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ZCX_FI_FEL_PA&nbsp;.<br />
+methods <a href ="private_methods/REFRESH_TOKEN.html">REFRESH_TOKEN</a>.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;raising<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ZCX_FI_FEL_PA&nbsp;.<br />
+methods <a href ="private_methods/SEND_NUC.html">SEND_NUC</a>.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;importing<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IV_XML&nbsp;type&nbsp;STRING<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IV_TOKEN&nbsp;type&nbsp;STRING<br />
+&nbsp;&nbsp;&nbsp;&nbsp;returning<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;value(RS_RESPONSE)&nbsp;type&nbsp;GTY_FEL_RESPONSE<br />
+&nbsp;&nbsp;&nbsp;&nbsp;raising<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ZCX_FI_FEL_PA&nbsp;.<br />
+methods <a href ="private_methods/SAVE_LOG.html">SAVE_LOG</a>.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;importing<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IV_TEXT_ERROR&nbsp;type&nbsp;STRING&nbsp;.<br />
+methods <a href ="private_methods/SHOW_XML_POPUP.html">SHOW_XML_POPUP</a>.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;importing<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IV_XML&nbsp;type&nbsp;STRING&nbsp;.<br />
+methods <a href ="private_methods/CANCEL_FE_PA.html">CANCEL_FE_PA</a>.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;importing<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IV_TAXID&nbsp;type&nbsp;STRING<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IV_CUFE&nbsp;type&nbsp;STRING<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IV_MOTIVO&nbsp;type&nbsp;STRING<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IV_USERNAME&nbsp;type&nbsp;STRING<br />
+&nbsp;&nbsp;&nbsp;&nbsp;returning<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;value(RS_RESPONSE)&nbsp;type&nbsp;GTY_CANCEL_RESPONSE<br />
+&nbsp;&nbsp;&nbsp;&nbsp;raising<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ZCX_FI_FEL_PA&nbsp;.<br />
+methods <a href ="private_methods/PROCESS_FB08.html">PROCESS_FB08</a>.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;importing<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IV_STGRD&nbsp;type&nbsp;BKPF-STGRD<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IV_BUDAT&nbsp;type&nbsp;BKPF-BUDAT<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IV_MONAT&nbsp;type&nbsp;BKPF-MONAT<br />
+&nbsp;&nbsp;&nbsp;&nbsp;changing<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CS_LOG&nbsp;type&nbsp;ZFI_T_DOCFE_PA<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ES_DOCFE_PA&nbsp;type&nbsp;ZFI_T_DOCFE_PA<br />
+&nbsp;&nbsp;&nbsp;&nbsp;raising<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ZCX_FI_FEL_PA&nbsp;.<br />
+methods <a href ="private_methods/ADD_RETURN.html">ADD_RETURN</a>.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;importing<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IV_TYPE&nbsp;type&nbsp;BAPI_MTYPE<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IV_MESSAGE&nbsp;type&nbsp;BAPI_MSG&nbsp;optional<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IV_ID&nbsp;type&nbsp;SYMSGID<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IV_NUMBER&nbsp;type&nbsp;SYMSGNO<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IV_MSGV1&nbsp;type&nbsp;SYMSGV&nbsp;optional<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IV_MSGV2&nbsp;type&nbsp;SYMSGV&nbsp;optional<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IV_MSGV3&nbsp;type&nbsp;SYMSGV&nbsp;optional<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IV_MSGV4&nbsp;type&nbsp;SYMSGV&nbsp;optional<br />
+&nbsp;&nbsp;&nbsp;&nbsp;changing<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CT_RETURN&nbsp;type&nbsp;BAPIRET2_T&nbsp;.<br />
+<br />
+   </div>
+   <div class="codeComment">
+**************************************************************************<br />
+*   Protected section of class.                                          *<br />
+**************************************************************************<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;PROTECTED&nbsp;SECTION.<br />
+<br />
+<br />
+<br />
+   </div>
+   <div class="codeComment">
+**************************************************************************<br />
+*   Types section of class.                                              *<br />
+**************************************************************************<br />
+*"* dummy include to reduce generation dependencies between<br />
+*"* class ZCL_FI_FEL_PA and it's users.<br />
+*"* touched if any type reference has been changed<br />
+<br />
+*Text elements<br />
+*----------------------------------------------------------<br />
+* FE1 FE generada en ambiente de pruebas - sin valor comercial ni fiscal.<br />
+* T01 PAGO TOTAL A PLAZO<br />
+            </div>
+          </td>
+        </tr>
+      </table>
+      </td>
+      </tr>
+   <tr>
+<td class="footer"></td>
+   </tr>
+</table>
+</body>
+</html>

@@ -1,0 +1,695 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="application/xhtml+xml; charset=ISO-8859-1" />
+<title>ZFIR0001_F02</title>
+<style type="text/css">
+.code{ font-family:"Courier New", Courier, monospace; color:#000; font-size:14px; background-color:#F2F4F7 }
+  .codeComment {font-family:"Courier New", Courier, monospace; color:#0000F0; font-size:14px; background-color:#F2F4F7 }
+  .normalBold{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; font-weight:800 }
+  .normalBoldLarge{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+</style>
+<style type="text/css">
+  .normal{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px }
+  .footer{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; text-align: center }
+  h2{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+  h3{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:14px; font-weight:800 }
+  .outerTable{
+   background-color:#E0E7ED;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-right-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+  .innerTable{
+   background-color:#F2F4F7;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-bottom-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+</style>
+</head>
+<body>
+<table class="outerTable">
+  <tr class="normalBoldLarge">
+     <td><h2>Code listing for: ZFIR0001_F02</h2>
+<h3> Description: Include ZFIR0001_F02</h3></td>
+   </tr>
+  <tr>
+     <td>
+     <table class="innerTable">
+       <tr>
+          <td>
+   <div class="codeComment">
+*&---------------------------------------------------------------------*<br />
+*&&nbsp;&nbsp;Include&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ZFIR0001_F02<br />
+*&---------------------------------------------------------------------*<br />
+*&---------------------------------------------------------------------*<br />
+*&---------------------------------------------------------------------*<br />
+*&---------------------------------------------------------------------*<br />
+*&&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Form&nbsp;&nbsp;F_OBTENER_BAL2<br />
+*&---------------------------------------------------------------------*<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;text<br />
+*----------------------------------------------------------------------*<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;--P_GCL_EVENTS=&gt;GV_ERROR&nbsp;&nbsp;text<br />
+*----------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+FORM f_obtener_bal2  CHANGING pc_error TYPE flag.<br />
+   </div>
+   <div class="codeComment">
+*&------------------------------------*<br />
+*&&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TYPES&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*<br />
+*&------------------------------------*<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;TYPES:&nbsp;BEGIN&nbsp;OF&nbsp;lty_grupo,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;id&nbsp;&nbsp;&nbsp;TYPE&nbsp;fagl_011pc-ergsl,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;from&nbsp;TYPE&nbsp;fagl_011pc-id,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;to&nbsp;&nbsp;&nbsp;TYPE&nbsp;fagl_011pc-id,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;END&nbsp;OF&nbsp;lty_grupo.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*&------------------------------------*<br />
+*&&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;VARIABLES&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*<br />
+*&------------------------------------*<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;DATA:&nbsp;lv_index&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;i,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lv_indx&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;i,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lv_monto&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;dmbtr,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lv_numera&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;i,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lv_ergsl_aux&nbsp;TYPE&nbsp;c&nbsp;LENGTH&nbsp;10.<br />
+   </div>
+   <div class="codeComment">
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lv_stufe_jq&nbsp;&nbsp;TYPE&nbsp;numc2&nbsp;VALUE&nbsp;'03'.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"__Inicio&nbsp;de&nbsp;jerarquia&nbsp;para&nbsp;Activos<br />
+<br />
+<br />
+*&------------------------------------*<br />
+*&&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TABLAS&nbsp;INTERNAS&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*<br />
+*&------------------------------------*<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;DATA:&nbsp;ldt_fagl_011pc&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;STANDARD&nbsp;TABLE&nbsp;OF&nbsp;gty_fagl_011pc,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ldt_fagl_011pc2&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;STANDARD&nbsp;TABLE&nbsp;OF&nbsp;gty_fagl_011pc,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ldt_fagl_011pc_aux&nbsp;TYPE&nbsp;STANDARD&nbsp;TABLE&nbsp;OF&nbsp;gty_fagl_011pc,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ldt_faglflext&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;STANDARD&nbsp;TABLE&nbsp;OF&nbsp;gty_faglext,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ldt_grupos&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;SORTED&nbsp;TABLE&nbsp;OF&nbsp;lty_grupo&nbsp;WITH&nbsp;UNIQUE&nbsp;KEY&nbsp;id..<br />
+<br />
+   </div>
+   <div class="codeComment">
+*&------------------------------------*<br />
+*&&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;RANGOS&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*<br />
+*&------------------------------------*<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;DATA:&nbsp;lr_parent&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;RANGE&nbsp;OF&nbsp;fagl_011pc-parent,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lr_ergsl&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;RANGE&nbsp;OF&nbsp;fagl_011pc-ergsl,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lr_racct&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;RANGE&nbsp;OF&nbsp;faglflext-racct,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lr_periodo_espc&nbsp;TYPE&nbsp;RANGE&nbsp;OF&nbsp;monat.<br />
+<br />
+&nbsp;&nbsp;APPEND&nbsp;VALUE&nbsp;#(&nbsp;sign&nbsp;&nbsp;&nbsp;=&nbsp;rsmds_c_sign-including&nbsp;option&nbsp;=&nbsp;rsmds_c_option-between<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;low&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;13&nbsp;high&nbsp;&nbsp;&nbsp;=&nbsp;16&nbsp;)&nbsp;TO&nbsp;lr_periodo_espc.<br />
+<br />
+&nbsp;&nbsp;"__Obtener&nbsp;Jerarquia&nbsp;Maxima&nbsp;de&nbsp;PCRP__<br />
+&nbsp;&nbsp;DATA:&nbsp;lv_versn&nbsp;TYPE&nbsp;fagl_011pc-versn.<br />
+&nbsp;&nbsp;SELECT&nbsp;SINGLE&nbsp;MAX(&nbsp;stufe&nbsp;)<br />
+&nbsp;&nbsp;&nbsp;&nbsp;FROM&nbsp;fagl_011pc<br />
+&nbsp;&nbsp;&nbsp;&nbsp;WHERE&nbsp;versn&nbsp;EQ&nbsp;@gv_pcrp<br />
+&nbsp;&nbsp;&nbsp;&nbsp;INTO&nbsp;@DATA(lv_max_jq).<br />
+<br />
+   </div>
+   <div class="codeComment">
+*&nbsp;&nbsp;DATA(li_conta)&nbsp;=&nbsp;0.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"+@0002<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;"__&nbsp;Activos&nbsp;y&nbsp;Pasivo&nbsp;y&nbsp;Capital<br />
+&nbsp;&nbsp;"__Obtener&nbsp;datos&nbsp;de&nbsp;Activos<br />
+&nbsp;&nbsp;WHILE&nbsp;lv_max_jq&nbsp;&gt;=&nbsp;gv_balg_jeq1.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;ADD&nbsp;1&nbsp;TO&nbsp;lv_index.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;SELECT<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;b~versn,&nbsp;b~id,&nbsp;b~type,b~ergsl,&nbsp;b~parent,&nbsp;b~child,&nbsp;b~nextn,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;b~stufe,&nbsp;b~summe,&nbsp;b~sign,&nbsp;ct~txt45,&nbsp;d~ergsl&nbsp;AS&nbsp;ergsld,&nbsp;d~ktopl,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;d~vonkt,&nbsp;d~biskt<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;FROM&nbsp;t011&nbsp;AS&nbsp;a<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LEFT&nbsp;JOIN&nbsp;fagl_011pc&nbsp;AS&nbsp;b<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ON&nbsp;&nbsp;b~versn&nbsp;EQ&nbsp;a~versn<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LEFT&nbsp;JOIN&nbsp;fagl_011qt&nbsp;AS&nbsp;ct<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ON&nbsp;ct~versn&nbsp;EQ&nbsp;b~versn<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AND&nbsp;ct~spras&nbsp;EQ&nbsp;a~dspra<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AND&nbsp;ct~ergsl&nbsp;EQ&nbsp;b~ergsl<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AND&nbsp;ct~txtyp&nbsp;EQ&nbsp;'K'<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LEFT&nbsp;JOIN&nbsp;fagl_011zc&nbsp;AS&nbsp;d<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ON&nbsp;d~versn&nbsp;&nbsp;EQ&nbsp;b~versn<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AND&nbsp;d~ergsl&nbsp;&nbsp;EQ&nbsp;b~ergsl<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AND&nbsp;d~ktopl&nbsp;&nbsp;EQ&nbsp;a~ktopl<br />
+&nbsp;&nbsp;&nbsp;&nbsp;WHERE&nbsp;a~versn&nbsp;&nbsp;&nbsp;&nbsp;EQ&nbsp;@gv_pcrp&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"__Estructura&nbsp;de&nbsp;cuenta.&nbsp;PCRP<br />
+   </div>
+   <div class="codeComment">
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AND&nbsp;b~id&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IN&nbsp;@gr_balg_id&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"__ID&nbsp;2&nbsp;Balance<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AND&nbsp;b~ergsl&nbsp;&nbsp;IN&nbsp;@gr_balg_ergsl&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"__ID&nbsp;1&nbsp;=&nbsp;ACTIVO<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AND&nbsp;b~parent&nbsp;IN&nbsp;@lr_parent<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AND&nbsp;b~stufe&nbsp;&nbsp;EQ&nbsp;@gv_balg_jeq1<br />
+&nbsp;&nbsp;&nbsp;&nbsp;ORDER&nbsp;BY&nbsp;parent<br />
+&nbsp;&nbsp;&nbsp;&nbsp;INTO&nbsp;TABLE&nbsp;@ldt_fagl_011pc2.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;IF&nbsp;sy-subrc&nbsp;IS&nbsp;INITIAL.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;REFRESH:&nbsp;lr_parent[],<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gr_balg_ergsl.<br />
+   </div>
+   <div class="codeComment">
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CLEAR&nbsp;li_conta.<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LOOP&nbsp;AT&nbsp;ldt_fagl_011pc2&nbsp;ASSIGNING&nbsp;FIELD-SYMBOL(&lt;fs_fagl_011&gt;).<br />
+   </div>
+   <div class="codeComment">
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;li_conta&nbsp;=&nbsp;li_conta&nbsp;+&nbsp;1&nbsp;.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"+@0002<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;fs_fagl_011&gt;-ergsld&nbsp;&nbsp;&nbsp;=&nbsp;&lt;fs_fagl_011&gt;-ergsl.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;APPEND&nbsp;VALUE&nbsp;#(&nbsp;sign&nbsp;&nbsp;&nbsp;=&nbsp;rsmds_c_sign-including<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;option&nbsp;=&nbsp;rsmds_c_option-equal<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;low&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;&lt;fs_fagl_011&gt;-id&nbsp;)&nbsp;TO&nbsp;lr_parent.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;fs_fagl_011&gt;-nodo&nbsp;=&nbsp;'JQ'&nbsp;&&&nbsp;lv_index.<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"__LLenar&nbsp;rango&nbsp;de&nbsp;cuentas&nbsp;contables&nbsp;para&nbsp;busqueda&nbsp;en&nbsp;fagflext<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IF&nbsp;&lt;fs_fagl_011&gt;-vonkt&nbsp;IS&nbsp;NOT&nbsp;INITIAL.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;APPEND&nbsp;VALUE&nbsp;#(&nbsp;sign&nbsp;&nbsp;&nbsp;=&nbsp;rsmds_c_sign-including<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;option&nbsp;=&nbsp;rsmds_c_option-between<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;low&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;&lt;fs_fagl_011&gt;-vonkt<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;high&nbsp;&nbsp;&nbsp;=&nbsp;&lt;fs_fagl_011&gt;-biskt&nbsp;)&nbsp;TO&nbsp;lr_racct.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ENDIF.<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IF&nbsp;&lt;fs_fagl_011&gt;-stufe&nbsp;EQ&nbsp;'03'.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"___Si&nbsp;se&nbsp;encuentra&nbsp;en&nbsp;Jerarquia&nbsp;por&nbsp;dejabo&nbsp;del&nbsp;BALANCE.&nbsp;Se&nbsp;guarda&nbsp;los&nbsp;nodos&nbsp;principales<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"__Se&nbsp;guarda&nbsp;los&nbsp;nodos&nbsp;principales<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;APPEND&nbsp;VALUE&nbsp;#(&nbsp;sign&nbsp;&nbsp;&nbsp;=&nbsp;rsmds_c_sign-including<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;option&nbsp;=&nbsp;rsmds_c_option-equal<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;low&nbsp;=&nbsp;&lt;fs_fagl_011&gt;-ergsl&nbsp;&nbsp;&nbsp;)&nbsp;TO&nbsp;gr_balg_nodo_princ.<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SORT&nbsp;gr_balg_nodo_princ&nbsp;BY&nbsp;low.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;DELETE&nbsp;ADJACENT&nbsp;DUPLICATES&nbsp;FROM&nbsp;gr_balg_nodo_princ&nbsp;COMPARING&nbsp;low.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;fs_fagl_011&gt;-grupo&nbsp;=&nbsp;&lt;fs_fagl_011&gt;-ergsl.<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ENDIF.<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;READ&nbsp;TABLE&nbsp;ldt_fagl_011pc&nbsp;INTO&nbsp;DATA(lwa_pc011)&nbsp;WITH&nbsp;KEY&nbsp;id&nbsp;=&nbsp;&lt;fs_fagl_011&gt;-parent.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IF&nbsp;sy-subrc&nbsp;EQ&nbsp;0.<br />
+   </div>
+   <div class="codeComment">
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;fs_fagl_011&gt;-rcalc&nbsp;&nbsp;&nbsp;=&nbsp;|{&nbsp;lwa_pc011-rcalc&nbsp;}{&nbsp;li_conta&nbsp;}&nbsp;|."+@0002<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IF&nbsp;lwa_pc011-grupo&nbsp;IS&nbsp;NOT&nbsp;INITIAL.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;fs_fagl_011&gt;-grupo&nbsp;=&nbsp;lwa_pc011-grupo.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ENDIF.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ELSE.<br />
+   </div>
+   <div class="codeComment">
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;fs_fagl_011&gt;-rcalc&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;|{&nbsp;li_conta&nbsp;}|.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"+@0002<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ENDIF.<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ENDLOOP.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;ENDIF.<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;ADD&nbsp;1&nbsp;TO&nbsp;gv_balg_jeq1.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;APPEND&nbsp;LINES&nbsp;OF&nbsp;ldt_fagl_011pc2&nbsp;TO&nbsp;ldt_fagl_011pc.<br />
+&nbsp;&nbsp;ENDWHILE.<br />
+<br />
+&nbsp;&nbsp;"________________________________<br />
+&nbsp;&nbsp;"________________________________<br />
+&nbsp;&nbsp;"________________________________<br />
+&nbsp;&nbsp;CLEAR:&nbsp;&nbsp;&nbsp;lv_index.<br />
+&nbsp;&nbsp;REFRESH:&nbsp;lr_parent[].<br />
+   </div>
+   <div class="codeComment">
+*&nbsp;Procesar&nbsp;Segundo&nbsp;Bloque&nbsp;Pasivos<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;WHILE&nbsp;lv_max_jq&nbsp;&gt;=&nbsp;gv_balg_jeq2.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;ADD&nbsp;1&nbsp;TO&nbsp;lv_index.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;SELECT<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;b~versn,&nbsp;b~id,&nbsp;b~type,b~ergsl,&nbsp;b~parent,&nbsp;b~child,&nbsp;b~nextn,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;b~stufe,&nbsp;b~summe,&nbsp;b~sign,&nbsp;ct~txt45,&nbsp;d~ergsl&nbsp;AS&nbsp;ergsld,&nbsp;d~ktopl,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;d~vonkt,&nbsp;d~biskt<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;FROM&nbsp;t011&nbsp;AS&nbsp;a<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LEFT&nbsp;JOIN&nbsp;fagl_011pc&nbsp;AS&nbsp;b<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ON&nbsp;&nbsp;b~versn&nbsp;EQ&nbsp;a~versn<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LEFT&nbsp;JOIN&nbsp;fagl_011qt&nbsp;AS&nbsp;ct<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ON&nbsp;ct~versn&nbsp;EQ&nbsp;b~versn<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AND&nbsp;ct~spras&nbsp;EQ&nbsp;a~dspra<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AND&nbsp;ct~ergsl&nbsp;EQ&nbsp;b~ergsl<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AND&nbsp;ct~txtyp&nbsp;EQ&nbsp;'K'<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LEFT&nbsp;JOIN&nbsp;fagl_011zc&nbsp;AS&nbsp;d<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ON&nbsp;d~versn&nbsp;&nbsp;EQ&nbsp;b~versn<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AND&nbsp;d~ergsl&nbsp;&nbsp;EQ&nbsp;b~ergsl<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AND&nbsp;d~ktopl&nbsp;&nbsp;EQ&nbsp;a~ktopl<br />
+&nbsp;&nbsp;&nbsp;&nbsp;WHERE&nbsp;a~versn&nbsp;&nbsp;&nbsp;&nbsp;EQ&nbsp;@gv_pcrp&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"__Estructura&nbsp;de&nbsp;cuenta.&nbsp;PCRP<br />
+   </div>
+   <div class="codeComment">
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AND&nbsp;b~id&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IN&nbsp;@gr_balg_id2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"__ID&nbsp;006321&nbsp;PASIVO&nbsp;Y&nbsp;CAPITAL<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AND&nbsp;b~ergsl&nbsp;&nbsp;IN&nbsp;@gr_balg_ergsl2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"__ID&nbsp;006321&nbsp;PASIVO&nbsp;Y&nbsp;CAPITAL&nbsp;/&nbsp;RESULTADO<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AND&nbsp;b~parent&nbsp;IN&nbsp;@lr_parent<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AND&nbsp;b~stufe&nbsp;&nbsp;EQ&nbsp;@gv_balg_jeq2<br />
+&nbsp;&nbsp;&nbsp;&nbsp;ORDER&nbsp;BY&nbsp;parent<br />
+&nbsp;&nbsp;&nbsp;&nbsp;INTO&nbsp;TABLE&nbsp;@ldt_fagl_011pc2.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;IF&nbsp;sy-subrc&nbsp;IS&nbsp;INITIAL.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;REFRESH:&nbsp;lr_parent[],<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gr_balg_ergsl2.<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LOOP&nbsp;AT&nbsp;ldt_fagl_011pc2&nbsp;ASSIGNING&nbsp;&lt;fs_fagl_011&gt;.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;fs_fagl_011&gt;-ergsld&nbsp;=&nbsp;&lt;fs_fagl_011&gt;-ergsl.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;APPEND&nbsp;VALUE&nbsp;#(&nbsp;sign&nbsp;&nbsp;&nbsp;=&nbsp;rsmds_c_sign-including<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;option&nbsp;=&nbsp;rsmds_c_option-equal<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;low&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;&lt;fs_fagl_011&gt;-id&nbsp;)&nbsp;TO&nbsp;lr_parent.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;fs_fagl_011&gt;-nodo&nbsp;=&nbsp;'JQ'&nbsp;&&&nbsp;lv_index.<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"__LLenar&nbsp;rango&nbsp;de&nbsp;cuentas&nbsp;contables&nbsp;para&nbsp;busqueda&nbsp;en&nbsp;fagflext<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IF&nbsp;&lt;fs_fagl_011&gt;-vonkt&nbsp;IS&nbsp;NOT&nbsp;INITIAL.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;APPEND&nbsp;VALUE&nbsp;#(&nbsp;sign&nbsp;&nbsp;&nbsp;=&nbsp;rsmds_c_sign-including<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;option&nbsp;=&nbsp;rsmds_c_option-between<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;low&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;&lt;fs_fagl_011&gt;-vonkt<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;high&nbsp;&nbsp;&nbsp;=&nbsp;&lt;fs_fagl_011&gt;-biskt&nbsp;)&nbsp;TO&nbsp;lr_racct.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ENDIF.<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IF&nbsp;&lt;fs_fagl_011&gt;-stufe&nbsp;EQ&nbsp;'04'.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"___<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"__Se&nbsp;guarda&nbsp;los&nbsp;nodos&nbsp;principales<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;APPEND&nbsp;VALUE&nbsp;#(&nbsp;sign&nbsp;&nbsp;&nbsp;=&nbsp;rsmds_c_sign-including<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;option&nbsp;=&nbsp;rsmds_c_option-equal<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;low&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;&lt;fs_fagl_011&gt;-ergsl&nbsp;&nbsp;&nbsp;)&nbsp;TO&nbsp;gr_balg_nodo_princ.<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SORT&nbsp;gr_balg_nodo_princ&nbsp;BY&nbsp;low.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;DELETE&nbsp;ADJACENT&nbsp;DUPLICATES&nbsp;FROM&nbsp;gr_balg_nodo_princ&nbsp;COMPARING&nbsp;low.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;fs_fagl_011&gt;-grupo&nbsp;=&nbsp;&lt;fs_fagl_011&gt;-ergsl.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ENDIF.<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;READ&nbsp;TABLE&nbsp;ldt_fagl_011pc&nbsp;INTO&nbsp;lwa_pc011&nbsp;WITH&nbsp;KEY&nbsp;id&nbsp;=&nbsp;&lt;fs_fagl_011&gt;-parent.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IF&nbsp;sy-subrc&nbsp;EQ&nbsp;0.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IF&nbsp;lwa_pc011-grupo&nbsp;IS&nbsp;NOT&nbsp;INITIAL.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;fs_fagl_011&gt;-grupo&nbsp;=&nbsp;lwa_pc011-grupo.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ENDIF.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ENDIF.<br />
+<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ENDLOOP.<br />
+<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;APPEND&nbsp;LINES&nbsp;OF&nbsp;ldt_fagl_011pc2&nbsp;TO&nbsp;ldt_fagl_011pc.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;ENDIF.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;ADD&nbsp;1&nbsp;TO&nbsp;gv_balg_jeq2.<br />
+&nbsp;&nbsp;ENDWHILE.<br />
+<br />
+&nbsp;&nbsp;DELETE&nbsp;ldt_fagl_011pc&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;WHERE&nbsp;grupo&nbsp;&nbsp;=&nbsp;gv_balg_excl_resultado.&nbsp;"QUITAR&nbsp;NODO&nbsp;DE&nbsp;RESULTADO&nbsp;DE&nbsp;LA&nbsp;TABLA&nbsp;PRINCIPAL<br />
+<br />
+&nbsp;&nbsp;"__Nos&nbsp;quedamos&nbsp;con&nbsp;los&nbsp;Nodos&nbsp;finales&nbsp;que&nbsp;tienen&nbsp;los&nbsp;rangos&nbsp;de&nbsp;cuentas.<br />
+&nbsp;&nbsp;SORT&nbsp;ldt_fagl_011pc&nbsp;BY&nbsp;ergsl.<br />
+&nbsp;&nbsp;DATA(ldt_last)&nbsp;=&nbsp;ldt_fagl_011pc.<br />
+&nbsp;&nbsp;DELETE&nbsp;ldt_last&nbsp;WHERE&nbsp;vonkt&nbsp;IS&nbsp;INITIAL.<br />
+<br />
+&nbsp;&nbsp;IF&nbsp;ldt_fagl_011pc&nbsp;IS&nbsp;INITIAL.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;pc_error&nbsp;=&nbsp;abap_true.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;MESSAGE&nbsp;'La&nbsp;estructura&nbsp;actual&nbsp;no&nbsp;tiene&nbsp;valores'<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;&nbsp;/spe/if_const=&gt;c_msgty-sucess<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;DISPLAY&nbsp;LIKE&nbsp;/spe/if_const=&gt;c_msgty-error.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;RETURN.<br />
+&nbsp;&nbsp;ENDIF.<br />
+<br />
+&nbsp;&nbsp;"__Obtener&nbsp;Cuentas&nbsp;Contables.<br />
+&nbsp;&nbsp;SELECT&nbsp;sk1~ktopl,&nbsp;sk1~saknr,&nbsp;sk1~ktoks,&nbsp;skt~txt50<br />
+&nbsp;&nbsp;FROM&nbsp;ska1&nbsp;AS&nbsp;sk1<br />
+&nbsp;&nbsp;INNER&nbsp;JOIN&nbsp;skb1&nbsp;AS&nbsp;sb1<br />
+&nbsp;&nbsp;ON&nbsp;sb1~saknr&nbsp;EQ&nbsp;sk1~saknr<br />
+&nbsp;&nbsp;LEFT&nbsp;JOIN&nbsp;skat&nbsp;AS&nbsp;skt<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ON&nbsp;skt~spras&nbsp;EQ&nbsp;@sy-langu<br />
+&nbsp;&nbsp;&nbsp;&nbsp;AND&nbsp;skt~ktopl&nbsp;EQ&nbsp;sk1~ktopl<br />
+&nbsp;&nbsp;&nbsp;&nbsp;AND&nbsp;skt~saknr&nbsp;EQ&nbsp;sk1~saknr<br />
+&nbsp;&nbsp;FOR&nbsp;ALL&nbsp;ENTRIES&nbsp;IN&nbsp;@ldt_last<br />
+&nbsp;&nbsp;WHERE&nbsp;sk1~ktopl&nbsp;EQ&nbsp;@gv_pcge<br />
+&nbsp;&nbsp;&nbsp;&nbsp;AND&nbsp;sb1~bukrs&nbsp;IN&nbsp;@s_bukrs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"__Limite&nbsp;de&nbsp;sociedad.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;AND&nbsp;sk1~saknr&nbsp;&gt;=&nbsp;@ldt_last-vonkt<br />
+&nbsp;&nbsp;&nbsp;&nbsp;AND&nbsp;sk1~saknr&nbsp;&lt;=&nbsp;@ldt_last-biskt<br />
+&nbsp;&nbsp;INTO&nbsp;TABLE&nbsp;@DATA(ldt_ska1).<br />
+&nbsp;&nbsp;SORT&nbsp;ldt_ska1&nbsp;BY&nbsp;saknr.<br />
+&nbsp;&nbsp;SORT&nbsp;ldt_last&nbsp;BY&nbsp;ergsl.<br />
+<br />
+<br />
+&nbsp;&nbsp;IF&nbsp;ldt_ska1&nbsp;IS&nbsp;NOT&nbsp;INITIAL.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"__Verificar&nbsp;si&nbsp;hay&nbsp;saldos&nbsp;en&nbsp;las&nbsp;cuentas.<br />
+   </div>
+   <div class="codeComment">
+*"__Obtener&nbsp;Saldos&nbsp;desde&nbsp;faglflext<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;&nbsp;&nbsp;SELECT<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;rclnt,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;rldnr,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;rrcty,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;rvers,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;rbukrs,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ryear,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;racct,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;rbusa,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;rtcur,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;drcrk,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;rpmax,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SUM(&nbsp;tslvt&nbsp;)&nbsp;AS&nbsp;tslvt,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SUM(&nbsp;tsl01&nbsp;)&nbsp;AS&nbsp;tsl01,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SUM(&nbsp;tsl02&nbsp;)&nbsp;AS&nbsp;tsl02,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SUM(&nbsp;tsl03&nbsp;)&nbsp;AS&nbsp;tsl03,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SUM(&nbsp;tsl04&nbsp;)&nbsp;AS&nbsp;tsl04,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SUM(&nbsp;tsl05&nbsp;)&nbsp;AS&nbsp;tsl05,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SUM(&nbsp;tsl06&nbsp;)&nbsp;AS&nbsp;tsl06,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SUM(&nbsp;tsl07&nbsp;)&nbsp;AS&nbsp;tsl07,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SUM(&nbsp;tsl08&nbsp;)&nbsp;AS&nbsp;tsl08,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SUM(&nbsp;tsl09&nbsp;)&nbsp;AS&nbsp;tsl09,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SUM(&nbsp;tsl10&nbsp;)&nbsp;AS&nbsp;tsl10,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SUM(&nbsp;tsl11&nbsp;)&nbsp;AS&nbsp;tsl11,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SUM(&nbsp;tsl12&nbsp;)&nbsp;AS&nbsp;tsl12,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SUM(&nbsp;tsl13&nbsp;)&nbsp;AS&nbsp;tsl13,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SUM(&nbsp;tsl14&nbsp;)&nbsp;AS&nbsp;tsl14,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SUM(&nbsp;tsl15&nbsp;)&nbsp;AS&nbsp;tsl15,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SUM(&nbsp;tsl16&nbsp;)&nbsp;AS&nbsp;tsl16,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SUM(&nbsp;hslvt&nbsp;)&nbsp;AS&nbsp;hslvt,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SUM(&nbsp;hsl01&nbsp;)&nbsp;AS&nbsp;hsl01,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SUM(&nbsp;hsl02&nbsp;)&nbsp;AS&nbsp;hsl02,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SUM(&nbsp;hsl03&nbsp;)&nbsp;AS&nbsp;hsl03,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SUM(&nbsp;hsl04&nbsp;)&nbsp;AS&nbsp;hsl04,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SUM(&nbsp;hsl05&nbsp;)&nbsp;AS&nbsp;hsl05,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SUM(&nbsp;hsl06&nbsp;)&nbsp;AS&nbsp;hsl06,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SUM(&nbsp;hsl07&nbsp;)&nbsp;AS&nbsp;hsl07,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SUM(&nbsp;hsl08&nbsp;)&nbsp;AS&nbsp;hsl08,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SUM(&nbsp;hsl09&nbsp;)&nbsp;AS&nbsp;hsl09,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SUM(&nbsp;hsl10&nbsp;)&nbsp;AS&nbsp;hsl10,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SUM(&nbsp;hsl11&nbsp;)&nbsp;AS&nbsp;hsl11,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SUM(&nbsp;hsl12&nbsp;)&nbsp;AS&nbsp;hsl12,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SUM(&nbsp;hsl13&nbsp;)&nbsp;AS&nbsp;hsl13,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SUM(&nbsp;hsl14&nbsp;)&nbsp;AS&nbsp;hsl14,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SUM(&nbsp;hsl15&nbsp;)&nbsp;AS&nbsp;hsl15,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SUM(&nbsp;hsl16&nbsp;)&nbsp;AS&nbsp;hsl16<br />
+&nbsp;&nbsp;&nbsp;&nbsp;INTO&nbsp;TABLE&nbsp;@ldt_faglflext<br />
+&nbsp;&nbsp;&nbsp;&nbsp;FROM&nbsp;faglflext<br />
+&nbsp;&nbsp;&nbsp;&nbsp;WHERE&nbsp;rldnr&nbsp;=&nbsp;'0L'<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AND&nbsp;rrcty&nbsp;=&nbsp;'0'<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AND&nbsp;rvers&nbsp;=&nbsp;'001'<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AND&nbsp;rbukrs&nbsp;IN&nbsp;@s_bukrs<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AND&nbsp;ryear&nbsp;&nbsp;IN&nbsp;@gr_ryear<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AND&nbsp;racct&nbsp;&nbsp;IN&nbsp;@lr_racct&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"__rango&nbsp;con&nbsp;acc&nbsp;from&nbsp;fagl_011pc<br />
+&nbsp;&nbsp;&nbsp;&nbsp;GROUP&nbsp;BY<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;rclnt,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;rldnr,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;rrcty,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;rvers,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;rbukrs,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ryear,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;racct,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;rbusa,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;rtcur,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;drcrk,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;rpmax<br />
+&nbsp;&nbsp;&nbsp;&nbsp;ORDER&nbsp;BY&nbsp;racct.<br />
+&nbsp;&nbsp;ENDIF.<br />
+<br />
+&nbsp;&nbsp;"__Asignar&nbsp;los&nbsp;valores&nbsp;de&nbsp;las&nbsp;cuentas&nbsp;desdes&nbsp;faglflext&nbsp;Y&nbsp;ASIGNAR&nbsp;LOS&nbsp;VALORES&nbsp;ACUMULADOS<br />
+&nbsp;&nbsp;LOOP&nbsp;AT&nbsp;ldt_last&nbsp;INTO&nbsp;DATA(lwa_fag011pc)<br />
+&nbsp;&nbsp;&nbsp;&nbsp;GROUP&nbsp;BY&nbsp;lwa_fag011pc-ergsl&nbsp;ASSIGNING&nbsp;FIELD-SYMBOL(&lt;fs_ergsl&gt;).<br />
+&nbsp;&nbsp;&nbsp;&nbsp;CLEAR:&nbsp;lv_index,&nbsp;gwa_importes_jerarquicos.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;LOOP&nbsp;AT&nbsp;GROUP&nbsp;&lt;fs_ergsl&gt;&nbsp;INTO&nbsp;DATA(lwa_group).<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gwa_importes_jerarquicos-id&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;lwa_group-id.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gwa_importes_jerarquicos-ergsl&nbsp;&nbsp;=&nbsp;lwa_group-ergsl.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gwa_importes_jerarquicos-nodo&nbsp;&nbsp;&nbsp;=&nbsp;lwa_group-nodo.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gwa_importes_jerarquicos-grupo&nbsp;&nbsp;=&nbsp;lwa_group-grupo.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gwa_importes_jerarquicos-parent&nbsp;=&nbsp;lwa_group-parent.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gwa_importes_jerarquicos-child&nbsp;&nbsp;=&nbsp;lwa_group-child.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gwa_importes_jerarquicos-nextn&nbsp;&nbsp;=&nbsp;lwa_group-nextn.<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LOOP&nbsp;AT&nbsp;ldt_ska1&nbsp;ASSIGNING&nbsp;FIELD-SYMBOL(&lt;fs_ska1&gt;)<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;WHERE&nbsp;saknr&nbsp;BETWEEN&nbsp;lwa_group-vonkt&nbsp;AND&nbsp;lwa_group-biskt.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ADD&nbsp;1&nbsp;TO&nbsp;lv_indx.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;APPEND&nbsp;INITIAL&nbsp;LINE&nbsp;TO&nbsp;ldt_fagl_011pc_aux&nbsp;ASSIGNING&nbsp;FIELD-SYMBOL(&lt;fs_aux&gt;).<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MOVE-CORRESPONDING&nbsp;lwa_group&nbsp;TO&nbsp;&lt;fs_aux&gt;.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;fs_aux&gt;-saknr&nbsp;=&nbsp;&lt;fs_ska1&gt;-saknr.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;fs_aux&gt;-ergsl&nbsp;=&nbsp;lwa_group-ergsl&nbsp;&&&nbsp;lv_indx.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;fs_aux&gt;-nodo&nbsp;&nbsp;=&nbsp;'LEAF'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;fs_aux&gt;-ktoks&nbsp;=&nbsp;&lt;fs_ska1&gt;-ktoks.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;fs_aux&gt;-txt50&nbsp;=&nbsp;|{&nbsp;&lt;fs_ska1&gt;-saknr&nbsp;}&nbsp;{&nbsp;&lt;fs_ska1&gt;-txt50&nbsp;}|.<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"__IMPORTE&nbsp;DE&nbsp;INFORME&nbsp;PARA&nbsp;MONTO1<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lv_monto&nbsp;=&nbsp;gcl_events=&gt;calculate_importe_fagflext(<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pt_faglex&nbsp;&nbsp;=&nbsp;ldt_faglflext[]<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pi_account&nbsp;=&nbsp;&lt;fs_ska1&gt;-saknr<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pt_periodo&nbsp;=&nbsp;s_pinfo[]<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pi_year&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;p_ainfo<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pi_saldo_ini&nbsp;=&nbsp;abap_on&nbsp;).<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;fs_aux&gt;-monto1&nbsp;=&nbsp;lv_monto.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"+@0002{<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IF&nbsp;&lt;fs_aux&gt;-monto1&nbsp;&lt;&gt;&nbsp;0.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;fs_aux&gt;-del_flag&nbsp;=&nbsp;abap_on.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ENDIF.<br />
+   </div>
+   <div class="codeComment">
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"}+@0002<br />
+<br />
+*<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"__CALCULAR&nbsp;IMPORTE&nbsp;PARA&nbsp;EL&nbsp;COMPARATIVO.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IF&nbsp;p_acomp&nbsp;IS&nbsp;NOT&nbsp;INITIAL.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CLEAR&nbsp;lv_monto.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lv_monto&nbsp;=&nbsp;gcl_events=&gt;calculate_importe_fagflext(<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pt_faglex&nbsp;&nbsp;=&nbsp;ldt_faglflext[]<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pi_account&nbsp;=&nbsp;&lt;fs_ska1&gt;-saknr<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pt_periodo&nbsp;=&nbsp;s_pcomp[]<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pi_year&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;p_acomp<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pi_saldo_ini&nbsp;=&nbsp;abap_on&nbsp;).<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;fs_aux&gt;-monto2&nbsp;=&nbsp;lv_monto.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"+@0002{<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IF&nbsp;&lt;fs_aux&gt;-monto1&nbsp;&lt;&gt;&nbsp;0&nbsp;OR&nbsp;&lt;fs_aux&gt;-monto2&nbsp;&lt;&gt;&nbsp;0.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;fs_aux&gt;-del_flag&nbsp;=&nbsp;abap_on.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ENDIF.<br />
+   </div>
+   <div class="codeComment">
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"}+@0002<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ENDIF.<br />
+<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gwa_importes_jerarquicos-monto1&nbsp;=&nbsp;gwa_importes_jerarquicos-monto1&nbsp;+&nbsp;&lt;fs_aux&gt;-monto1.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gwa_importes_jerarquicos-monto2&nbsp;=&nbsp;gwa_importes_jerarquicos-monto2&nbsp;+&nbsp;&lt;fs_aux&gt;-monto2.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ENDLOOP.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;ENDLOOP.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;MODIFY&nbsp;ldt_fagl_011pc&nbsp;FROM&nbsp;gwa_importes_jerarquicos&nbsp;TRANSPORTING&nbsp;monto1&nbsp;monto2&nbsp;WHERE&nbsp;id&nbsp;=&nbsp;gwa_importes_jerarquicos-id.&nbsp;"__Asignar&nbsp;acumulado&nbsp;a&nbsp;nodos&nbsp;jerarquicos<br />
+&nbsp;&nbsp;ENDLOOP.<br />
+<br />
+&nbsp;&nbsp;"__Acumular&nbsp;valores&nbsp;a&nbsp;nodos&nbsp;padres.<br />
+&nbsp;&nbsp;DATA(ldt_fagl_temp)&nbsp;=&nbsp;&nbsp;&nbsp;ldt_fagl_011pc.<br />
+&nbsp;&nbsp;SORT&nbsp;ldt_fagl_temp&nbsp;BY&nbsp;ergsl.<br />
+&nbsp;&nbsp;DELETE&nbsp;ADJACENT&nbsp;DUPLICATES&nbsp;FROM&nbsp;ldt_fagl_temp&nbsp;COMPARING&nbsp;ergsl.<br />
+&nbsp;&nbsp;SORT&nbsp;ldt_fagl_temp&nbsp;BY&nbsp;id&nbsp;DESCENDING&nbsp;ergsl&nbsp;DESCENDING&nbsp;stufe&nbsp;DESCENDING.<br />
+&nbsp;&nbsp;SORT&nbsp;ldt_fagl_temp&nbsp;BY&nbsp;stufe&nbsp;DESCENDING.<br />
+&nbsp;&nbsp;LOOP&nbsp;AT&nbsp;ldt_fagl_temp&nbsp;INTO&nbsp;DATA(lwa_balg)<br />
+&nbsp;&nbsp;&nbsp;&nbsp;GROUP&nbsp;BY&nbsp;lwa_balg-parent&nbsp;ASSIGNING&nbsp;FIELD-SYMBOL(&lt;fs_group&gt;).<br />
+&nbsp;&nbsp;&nbsp;&nbsp;CLEAR:&nbsp;gwa_importes_jerarquicos.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;LOOP&nbsp;AT&nbsp;GROUP&nbsp;&lt;fs_group&gt;&nbsp;INTO&nbsp;lwa_balg.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gwa_importes_jerarquicos-monto1&nbsp;=&nbsp;gwa_importes_jerarquicos-monto1&nbsp;+&nbsp;lwa_balg-monto1.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gwa_importes_jerarquicos-monto2&nbsp;=&nbsp;gwa_importes_jerarquicos-monto2&nbsp;+&nbsp;lwa_balg-monto2.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;ENDLOOP.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;MODIFY&nbsp;ldt_fagl_temp&nbsp;FROM&nbsp;gwa_importes_jerarquicos&nbsp;TRANSPORTING&nbsp;monto1&nbsp;monto2&nbsp;WHERE&nbsp;id&nbsp;=&nbsp;lwa_balg-parent.<br />
+&nbsp;&nbsp;ENDLOOP.<br />
+<br />
+&nbsp;&nbsp;"validador&nbsp;para&nbsp;utilidades&nbsp;en&nbsp;periodos&nbsp;especiales&nbsp;en&nbsp;mismo&nbsp;año.<br />
+&nbsp;&nbsp;DATA(lwa_activo)&nbsp;=&nbsp;VALUE&nbsp;#(&nbsp;ldt_fagl_temp[&nbsp;ergsl&nbsp;=&nbsp;gv_balg_activo&nbsp;]&nbsp;OPTIONAL&nbsp;).<br />
+&nbsp;&nbsp;DATA(lwa_pasivo)&nbsp;=&nbsp;VALUE&nbsp;#(&nbsp;ldt_fagl_temp[&nbsp;ergsl&nbsp;=&nbsp;gv_balg_pasivo&nbsp;]&nbsp;OPTIONAL&nbsp;).<br />
+&nbsp;&nbsp;DATA(lwa_utilidad_id)&nbsp;=&nbsp;lwa_activo.<br />
+&nbsp;&nbsp;CLEAR&nbsp;lwa_utilidad_id.<br />
+&nbsp;&nbsp;DATA(lv_diff1)&nbsp;=&nbsp;CONV&nbsp;tslvt12(&nbsp;lwa_pasivo-monto1&nbsp;&nbsp;+&nbsp;lwa_activo-monto1&nbsp;).<br />
+&nbsp;&nbsp;DATA(lv_diff2)&nbsp;=&nbsp;CONV&nbsp;tslvt12(&nbsp;lwa_pasivo-monto2&nbsp;&nbsp;+&nbsp;lwa_activo-monto2&nbsp;).<br />
+<br />
+<br />
+&nbsp;&nbsp;DATA(ldt_pasivo)&nbsp;=&nbsp;ldt_fagl_011pc.<br />
+&nbsp;&nbsp;DELETE&nbsp;ldt_pasivo&nbsp;WHERE&nbsp;ergsl&nbsp;NE&nbsp;'3'.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"Nodo&nbsp;patrimonio<br />
+&nbsp;&nbsp;DATA(lwa_patrimonio)&nbsp;=&nbsp;VALUE&nbsp;#(&nbsp;ldt_pasivo[&nbsp;1&nbsp;]&nbsp;OPTIONAL&nbsp;).&nbsp;"<br />
+&nbsp;&nbsp;IF&nbsp;lwa_patrimonio&nbsp;IS&nbsp;NOT&nbsp;INITIAL.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;ldt_pasivo&nbsp;=&nbsp;ldt_fagl_011pc.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;lv_diff1&nbsp;=&nbsp;lv_diff1&nbsp;*&nbsp;-1.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;lv_diff2&nbsp;=&nbsp;lv_diff2&nbsp;*&nbsp;-1.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;DATA(li_util_text)&nbsp;=&nbsp;VALUE&nbsp;string(&nbsp;).<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;IF&nbsp;lv_diff1&nbsp;&lt;&nbsp;0&nbsp;AND&nbsp;lv_diff2&nbsp;&gt;&nbsp;0&nbsp;AND&nbsp;lv_diff2&nbsp;IS&nbsp;NOT&nbsp;INITIAL.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;li_util_text&nbsp;=&nbsp;|Utilidad/Pérdida&nbsp;Neta&nbsp;del&nbsp;periodo|.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;ELSEIF&nbsp;lv_diff1&nbsp;&gt;&nbsp;0&nbsp;AND&nbsp;lv_diff2&nbsp;&lt;&nbsp;0&nbsp;AND&nbsp;lv_diff2&nbsp;IS&nbsp;NOT&nbsp;INITIAL.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;li_util_text&nbsp;=&nbsp;|Pérdida/Utilidad&nbsp;Neta&nbsp;del&nbsp;periodo|.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;ELSEIF&nbsp;lv_diff1&nbsp;&gt;&nbsp;0&nbsp;AND&nbsp;lv_diff2&nbsp;&gt;&nbsp;0.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;li_util_text&nbsp;=&nbsp;|Pérdida&nbsp;Neta&nbsp;del&nbsp;periodo|.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;ELSEIF&nbsp;lv_diff1&nbsp;&lt;&nbsp;0&nbsp;AND&nbsp;lv_diff2&nbsp;&lt;&nbsp;0.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;li_util_text&nbsp;=&nbsp;|Utilidad&nbsp;Neta&nbsp;del&nbsp;periodo|.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;ELSEIF&nbsp;lv_diff1&nbsp;&gt;&nbsp;0.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;li_util_text&nbsp;=&nbsp;|Pérdida&nbsp;Neta&nbsp;del&nbsp;periodo|.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;ELSEIF&nbsp;lv_diff1&nbsp;&lt;&nbsp;0.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;li_util_text&nbsp;=&nbsp;|Utilidad&nbsp;Neta&nbsp;del&nbsp;periodo|.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;ELSE.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;li_util_text&nbsp;=&nbsp;|Resultado&nbsp;Neto&nbsp;del&nbsp;periodo|.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;ENDIF.<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;DELETE&nbsp;ldt_pasivo&nbsp;WHERE&nbsp;parent&nbsp;NE&nbsp;lwa_patrimonio-id.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;SORT&nbsp;ldt_pasivo&nbsp;BY&nbsp;id&nbsp;DESCENDING.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"Obtener&nbsp;ultimo&nbsp;nodo&nbsp;dsps&nbsp;de&nbsp;patrimonio.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;DATA(lwa_next_to_pasivo)&nbsp;=&nbsp;VALUE&nbsp;#(&nbsp;ldt_pasivo[&nbsp;1&nbsp;]&nbsp;OPTIONAL&nbsp;).&nbsp;"<br />
+&nbsp;&nbsp;&nbsp;&nbsp;CLEAR:&nbsp;lwa_patrimonio-monto1,&nbsp;lwa_patrimonio-monto2.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;lwa_next_to_pasivo-id&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;9990.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;lwa_next_to_pasivo-txt45&nbsp;&nbsp;=&nbsp;li_util_text.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;lwa_next_to_pasivo-ergsl&nbsp;&nbsp;=&nbsp;|{&nbsp;lwa_next_to_pasivo-ergsl&nbsp;+&nbsp;1&nbsp;}|.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;lwa_next_to_pasivo-ergsld&nbsp;=&nbsp;lwa_next_to_pasivo-ergsl.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;lwa_next_to_pasivo-vonkt&nbsp;&nbsp;=&nbsp;'X'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;lwa_next_to_pasivo-biskt&nbsp;&nbsp;=&nbsp;'X'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;lwa_next_to_pasivo-stufe&nbsp;&nbsp;=&nbsp;lwa_next_to_pasivo-stufe.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;lwa_next_to_pasivo-nodo&nbsp;&nbsp;&nbsp;=&nbsp;lwa_next_to_pasivo-nodo.&nbsp;&nbsp;"JQ2<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;APPEND&nbsp;lwa_next_to_pasivo&nbsp;TO&nbsp;ldt_fagl_011pc.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*&nbsp;&nbsp;&nbsp;...<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;&nbsp;&nbsp;"RESULTADO<br />
+&nbsp;&nbsp;&nbsp;&nbsp;DATA(li_util_ergsl)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;lwa_next_to_pasivo-ergsl.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;lwa_next_to_pasivo-id&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;9991.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;lwa_next_to_pasivo-ergsl&nbsp;&nbsp;=&nbsp;lwa_next_to_pasivo-ergsl&nbsp;&&&nbsp;|1|.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;lwa_next_to_pasivo-parent&nbsp;=&nbsp;9990.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;lwa_next_to_pasivo-nodo&nbsp;&nbsp;&nbsp;=&nbsp;|LEAF|.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;lwa_next_to_pasivo-txt50&nbsp;&nbsp;=&nbsp;|Resultado&nbsp;calculado|.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;lwa_next_to_pasivo-stufe&nbsp;&nbsp;=&nbsp;lwa_patrimonio-stufe&nbsp;+&nbsp;1.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;lwa_next_to_pasivo-monto1&nbsp;=&nbsp;lv_diff1.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;lwa_next_to_pasivo-monto2&nbsp;=&nbsp;lv_diff2.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;lwa_next_to_pasivo-del_flag&nbsp;&nbsp;&nbsp;=&nbsp;&nbsp;COND&nbsp;#(&nbsp;WHEN&nbsp;lv_diff1&nbsp;&lt;&gt;&nbsp;0&nbsp;OR&nbsp;lv_diff1&nbsp;&lt;&gt;&nbsp;0&nbsp;THEN&nbsp;abap_on&nbsp;ELSE&nbsp;space&nbsp;).<br />
+&nbsp;&nbsp;&nbsp;&nbsp;MODIFY&nbsp;ldt_fagl_011pc&nbsp;FROM&nbsp;lwa_next_to_pasivo&nbsp;TRANSPORTING&nbsp;monto1&nbsp;monto2&nbsp;WHERE&nbsp;ergsl&nbsp;=&nbsp;li_util_ergsl.&nbsp;"Utilidades&nbsp;Acumuladas<br />
+&nbsp;&nbsp;&nbsp;&nbsp;APPEND&nbsp;lwa_next_to_pasivo&nbsp;TO&nbsp;ldt_fagl_011pc_aux.<br />
+&nbsp;&nbsp;ENDIF.<br />
+<br />
+&nbsp;&nbsp;SORT&nbsp;ldt_fagl_011pc&nbsp;BY&nbsp;ergsl.<br />
+<br />
+&nbsp;&nbsp;"__Acumular&nbsp;valores&nbsp;a&nbsp;nodos&nbsp;padres.<br />
+&nbsp;&nbsp;DATA(ldt_fagl_011pc_ergsl)&nbsp;=&nbsp;&nbsp;&nbsp;ldt_fagl_011pc.<br />
+&nbsp;&nbsp;SORT&nbsp;ldt_fagl_011pc_ergsl&nbsp;BY&nbsp;ergsl.<br />
+&nbsp;&nbsp;DELETE&nbsp;ADJACENT&nbsp;DUPLICATES&nbsp;FROM&nbsp;ldt_fagl_011pc_ergsl&nbsp;COMPARING&nbsp;ergsl.<br />
+   </div>
+   <div class="codeComment">
+*&nbsp;&nbsp;SORT&nbsp;ldt_fagl_011pc_ergsl&nbsp;BY&nbsp;id&nbsp;DESCENDING&nbsp;ergsl&nbsp;DESCENDING&nbsp;stufe&nbsp;DESCENDING.<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;SORT&nbsp;ldt_fagl_011pc_ergsl&nbsp;BY&nbsp;&nbsp;&nbsp;ergsl&nbsp;DESCENDING&nbsp;stufe&nbsp;DESCENDING.<br />
+&nbsp;&nbsp;SORT&nbsp;ldt_fagl_011pc_ergsl&nbsp;BY&nbsp;stufe&nbsp;DESCENDING.<br />
+&nbsp;&nbsp;LOOP&nbsp;AT&nbsp;ldt_fagl_011pc_ergsl&nbsp;INTO&nbsp;lwa_balg<br />
+&nbsp;&nbsp;&nbsp;&nbsp;GROUP&nbsp;BY&nbsp;lwa_balg-parent&nbsp;ASSIGNING&nbsp;&lt;fs_group&gt;.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;CLEAR:&nbsp;gwa_importes_jerarquicos.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;LOOP&nbsp;AT&nbsp;GROUP&nbsp;&lt;fs_group&gt;&nbsp;INTO&nbsp;lwa_balg.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gwa_importes_jerarquicos-monto1&nbsp;=&nbsp;gwa_importes_jerarquicos-monto1&nbsp;+&nbsp;lwa_balg-monto1.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gwa_importes_jerarquicos-monto2&nbsp;=&nbsp;gwa_importes_jerarquicos-monto2&nbsp;+&nbsp;lwa_balg-monto2.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;ENDLOOP.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;MODIFY&nbsp;ldt_fagl_011pc_ergsl&nbsp;FROM&nbsp;gwa_importes_jerarquicos&nbsp;TRANSPORTING&nbsp;monto1&nbsp;monto2&nbsp;WHERE&nbsp;id&nbsp;=&nbsp;lwa_balg-parent.<br />
+&nbsp;&nbsp;ENDLOOP.<br />
+<br />
+<br />
+&nbsp;&nbsp;"__Modificar&nbsp;tabla&nbsp;principal&nbsp;y&nbsp;asignar&nbsp;los&nbsp;valores&nbsp;acumulados.<br />
+&nbsp;&nbsp;LOOP&nbsp;AT&nbsp;ldt_fagl_011pc_ergsl&nbsp;INTO&nbsp;lwa_balg.<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;IF&nbsp;lwa_balg-grupo&nbsp;EQ&nbsp;'PASIVO'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lwa_balg-monto1&nbsp;=&nbsp;&nbsp;lwa_balg-monto1&nbsp;*&nbsp;-1.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lwa_balg-monto2&nbsp;=&nbsp;&nbsp;lwa_balg-monto2&nbsp;*&nbsp;-1.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;ENDIF.<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;MODIFY&nbsp;ldt_fagl_011pc&nbsp;FROM&nbsp;lwa_balg&nbsp;TRANSPORTING&nbsp;monto1&nbsp;monto2<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;WHERE&nbsp;id&nbsp;=&nbsp;lwa_balg-id<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AND&nbsp;ergsl&nbsp;=&nbsp;lwa_balg-ergsl.<br />
+&nbsp;&nbsp;ENDLOOP.<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"+@0002&nbsp;{<br />
+&nbsp;&nbsp;DELETE&nbsp;ldt_fagl_011pc_aux&nbsp;WHERE&nbsp;del_flag&nbsp;EQ&nbsp;space.&nbsp;&nbsp;"__Borramos&nbsp;los&nbsp;hijos&nbsp;q&nbsp;no&nbsp;tienen&nbsp;datos&nbsp;en&nbsp;monto<br />
+&nbsp;&nbsp;""Propagar&nbsp;hasta&nbsp;nodos&nbsp;padres.<br />
+&nbsp;&nbsp;LOOP&nbsp;AT&nbsp;ldt_fagl_011pc_aux&nbsp;INTO&nbsp;DATA(lwa_aux).<br />
+   </div>
+   <div class="codeComment">
+*&nbsp;&nbsp;&nbsp;&nbsp;DATA(li_father)&nbsp;=&nbsp;space.<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;&nbsp;&nbsp;DATA(li_id)&nbsp;=&nbsp;VALUE&nbsp;i(&nbsp;).<br />
+&nbsp;&nbsp;&nbsp;&nbsp;li_id&nbsp;=&nbsp;lwa_aux-parent.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;WHILE&nbsp;li_id&nbsp;IS&nbsp;NOT&nbsp;INITIAL.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;READ&nbsp;TABLE&nbsp;ldt_fagl_011pc&nbsp;ASSIGNING&nbsp;FIELD-SYMBOL(&lt;fs_pc&gt;)&nbsp;WITH&nbsp;KEY&nbsp;id&nbsp;=&nbsp;li_id.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IF&nbsp;sy-subrc&nbsp;EQ&nbsp;0.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;li_id&nbsp;=&nbsp;&lt;fs_pc&gt;-parent.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;fs_pc&gt;-del_flag&nbsp;=&nbsp;abap_on.&nbsp;"___Para&nbsp;esta&nbsp;tabla&nbsp;borraremos&nbsp;los&nbsp;q&nbsp;esten&nbsp;vacio.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ELSE.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CLEAR&nbsp;li_id.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ENDIF.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;ENDWHILE.<br />
+&nbsp;&nbsp;ENDLOOP.<br />
+&nbsp;&nbsp;DELETE&nbsp;ldt_fagl_011pc&nbsp;WHERE&nbsp;del_flag&nbsp;EQ&nbsp;space.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"&nbsp;}+@0002<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"&nbsp;-@0002{<br />
+   </div>
+   <div class="codeComment">
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"__Limpiar&nbsp;importes&nbsp;vacios<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IF&nbsp;p_acomp&nbsp;IS&nbsp;NOT&nbsp;INITIAL.<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;DELETE&nbsp;ldt_fagl_011pc_aux&nbsp;WHERE&nbsp;monto1&nbsp;IS&nbsp;INITIAL&nbsp;AND&nbsp;monto2&nbsp;IS&nbsp;INITIAL.&nbsp;"__<br />
+**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;DELETE&nbsp;ldt_fagl_011pc&nbsp;WHERE&nbsp;monto1&nbsp;IS&nbsp;INITIAL&nbsp;AND&nbsp;monto2&nbsp;IS&nbsp;INITIAL.<br />
+*<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ELSE.<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;DELETE&nbsp;ldt_fagl_011pc_aux&nbsp;WHERE&nbsp;monto1&nbsp;IS&nbsp;INITIAL.<br />
+**&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;DELETE&nbsp;ldt_fagl_011pc&nbsp;WHERE&nbsp;monto1&nbsp;IS&nbsp;INITIAL.<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ENDIF.<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"&nbsp;}-@0002<br />
+&nbsp;&nbsp;SORT&nbsp;ldt_fagl_011pc&nbsp;BY&nbsp;id&nbsp;ergsl.<br />
+   </div>
+   <div class="codeComment">
+*&nbsp;&nbsp;SORT&nbsp;ldt_fagl_011pc&nbsp;BY&nbsp;ergsl.<br />
+*&nbsp;&nbsp;DELETE&nbsp;ADJACENT&nbsp;DUPLICATES&nbsp;FROM&nbsp;ldt_fagl_011pc&nbsp;COMPARING&nbsp;ergsl.<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;DELETE&nbsp;ADJACENT&nbsp;DUPLICATES&nbsp;FROM&nbsp;ldt_fagl_011pc&nbsp;COMPARING&nbsp;id&nbsp;ergsl.<br />
+<br />
+&nbsp;&nbsp;APPEND&nbsp;LINES&nbsp;OF&nbsp;ldt_fagl_011pc_aux&nbsp;TO&nbsp;ldt_fagl_011pc.<br />
+&nbsp;&nbsp;APPEND&nbsp;LINES&nbsp;OF&nbsp;ldt_fagl_011pc&nbsp;TO&nbsp;gdt_balg_result.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"__Pasar&nbsp;todo&nbsp;los&nbsp;datos&nbsp;a&nbsp;tabla&nbsp;global<br />
+<br />
+&nbsp;&nbsp;SORT&nbsp;gdt_balg_result&nbsp;BY&nbsp;id&nbsp;ergsl.<br />
+ENDFORM.<br />
+            </div>
+          </td>
+        </tr>
+      </table>
+      </td>
+      </tr>
+   <tr>
+<td class="footer"></td>
+   </tr>
+</table>
+</body>
+</html>

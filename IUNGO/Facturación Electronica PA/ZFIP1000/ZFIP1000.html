@@ -1,0 +1,118 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="application/xhtml+xml; charset=ISO-8859-1" />
+<title>ZFIP1000</title>
+<style type="text/css">
+.code{ font-family:"Courier New", Courier, monospace; color:#000; font-size:14px; background-color:#F2F4F7 }
+  .codeComment {font-family:"Courier New", Courier, monospace; color:#0000F0; font-size:14px; background-color:#F2F4F7 }
+  .normalBold{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; font-weight:800 }
+  .normalBoldLarge{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+</style>
+<style type="text/css">
+  .normal{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px }
+  .footer{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; text-align: center }
+  h2{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+  h3{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:14px; font-weight:800 }
+  .outerTable{
+   background-color:#E0E7ED;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-right-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+  .innerTable{
+   background-color:#F2F4F7;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-bottom-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+</style>
+</head>
+<body>
+<table class="outerTable">
+  <tr class="normalBoldLarge">
+     <td><h2>Code listing for: ZFIP1000</h2>
+<h3> Description: Monitor de Facturación Electrónica Panamá</h3></td>
+   </tr>
+  <tr>
+     <td>
+     <table class="innerTable">
+       <tr>
+          <td>
+   <div class="codeComment">
+*&---------------------------------------------------------------------*<br />
+*&&nbsp;Report&nbsp;ZFIP1000<br />
+*&---------------------------------------------------------------------*<br />
+*&<br />
+*&---------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+REPORT zfip1000.<br />
+<br />
+include <a href ="ZFIP1000_TOP.html">zfip1000_top</a>.<br />
+include <a href ="ZFIP1000_CLA.html">zfip1000_cla</a>.<br />
+include <a href ="ZFIP1000_SEL.html">zfip1000_sel</a>.<br />
+include <a href ="ZFIP1000_MAI.html">zfip1000_mai</a>.<br />
+include <a href ="ZFIP1000_F01.html">zfip1000_f01</a>.<br />
+include <a href ="ZFIP1000_PBO.html">zfip1000_pbo</a>.<br />
+include <a href ="ZFIP1000_PAI.html">zfip1000_pai</a>.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*GUI&nbsp;Texts<br />
+*----------------------------------------------------------<br />
+*&nbsp;T0100&nbsp;--&gt;&nbsp;Monitor&nbsp;de&nbsp;Comprobantes&nbsp;Fiscales&nbsp;Electrónicos&nbsp;-&nbsp;Panamá<br />
+<br />
+*Text&nbsp;elements<br />
+*----------------------------------------------------------<br />
+*&nbsp;B01&nbsp;Seleccione&nbsp;una&nbsp;opción<br />
+*&nbsp;B02&nbsp;Párametros&nbsp;de&nbsp;selección<br />
+*&nbsp;E01&nbsp;No&nbsp;se&nbsp;han&nbsp;configurado&nbsp;sociedades&nbsp;activas&nbsp;en&nbsp;la&nbsp;tabla&nbsp;ZTB_CONSTANTES.<br />
+*&nbsp;E02&nbsp;La&nbsp;sociedad&nbsp;ingresada&nbsp;no&nbsp;está&nbsp;habilitada&nbsp;para&nbsp;este&nbsp;proceso.<br />
+*&nbsp;W01&nbsp;No&nbsp;hay&nbsp;datos&nbsp;para&nbsp;la&nbsp;selección.<br />
+*&nbsp;W02&nbsp;Seleccione&nbsp;al&nbsp;menos&nbsp;una&nbsp;factura<br />
+*&nbsp;W03&nbsp;Solo&nbsp;puede&nbsp;procesar&nbsp;una&nbsp;factura&nbsp;a&nbsp;la&nbsp;vez<br />
+<br />
+<br />
+*Selection&nbsp;texts<br />
+*----------------------------------------------------------<br />
+*&nbsp;P_BUKRS&nbsp;D&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.<br />
+*&nbsp;P_GJAHR&nbsp;D&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.<br />
+*&nbsp;P_OPT1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Pendiente&nbsp;de&nbsp;Envío<br />
+*&nbsp;P_OPT2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Pendiente&nbsp;por&nbsp;Reprocesar<br />
+*&nbsp;P_OPT3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Facturas&nbsp;Aprobadas<br />
+*&nbsp;S_BELNR&nbsp;D&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.<br />
+*&nbsp;S_BLART&nbsp;D&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.<br />
+*&nbsp;S_BLDAT&nbsp;D&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.<br />
+*&nbsp;S_KUNNR&nbsp;D&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.<br />
+<br />
+<br />
+*Messages<br />
+*----------------------------------------------------------<br />
+*<br />
+*&nbsp;Message&nbsp;class:&nbsp;Hard&nbsp;coded<br />
+*&nbsp;&nbsp;&nbsp;No&nbsp;se&nbsp;obtuvo&nbsp;el&nbsp;PDF&nbsp;del&nbsp;documento<br />
+            </div>
+          </td>
+        </tr>
+      </table>
+      </td>
+      </tr>
+   <tr>
+<td class="footer"></td>
+   </tr>
+</table>
+</body>
+</html>

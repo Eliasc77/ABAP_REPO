@@ -1,0 +1,376 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="application/xhtml+xml; charset=ISO-8859-1" />
+<title>Dictionary object- ZHON_DAT_CENTRO</title>
+<style type="text/css">
+  th{text-align:left}
+  .cell{
+     font-family:"Courier New", Courier, monospace;
+     color:#000;
+     font-size:12px;
+     background-color:#F2F4F7;
+  }
+  .cell td { border: thin solid #ccc; }
+</style>
+<style type="text/css">
+  .normal{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px }
+  .footer{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; text-align: center }
+  h2{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+  h3{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:14px; font-weight:800 }
+  .outerTable{
+   background-color:#E0E7ED;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-right-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+  .innerTable{
+   background-color:#F2F4F7;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-bottom-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+</style>
+</head>
+<body>
+  <table class="outerTable">
+    <tr>
+      <td><h2>Table: ZHON_DAT_CENTRO</h2>
+  <h3>Description: Nombres Legales de Centros, oficinas de ventas y Sociedades</h3></td>
+    </tr>
+    <tr>
+      <td><!--This is where our main table begins  -->
+<table class="innerTable">
+<tr>
+  <th>Row</th>
+  <th>Field name</th>
+  <th>Position</th>
+  <th>Key</th>
+  <th>Data element</th>
+  <th>Domain</th>
+  <th>Datatype</th>
+  <th>Length</th>
+  <th>Lowercase</th>
+  <th>Domain text</th>
+</tr>
+<tr class="cell">
+  <td> 1</td>
+  <td>MANDT</td>
+  <td>1</td>
+  <td>X</td>
+  <td>MANDT</td>
+  <td>MANDT</td>
+  <td>CLNT</td>
+  <td>3</td>
+  <td>&nbsp;</td>
+  <td>Mandante</td>
+</tr>
+<tr class="cell">
+  <td> 2</td>
+  <td>TIPO</td>
+  <td>2</td>
+  <td>X</td>
+  <td>ZFI_ED_TIPO</td>
+  <td>ZFI_DO_TIPO</td>
+  <td>CHAR</td>
+  <td>10</td>
+  <td>&nbsp;</td>
+  <td>Tipo de Centro para sistema de direcciones</td>
+</tr>
+<tr class="cell">
+  <td> 3</td>
+  <td>BUKRS</td>
+  <td>3</td>
+  <td>X</td>
+  <td>BUKRS</td>
+  <td>BUKRS</td>
+  <td>CHAR</td>
+  <td>4</td>
+  <td>&nbsp;</td>
+  <td>Sociedad</td>
+</tr>
+<tr class="cell">
+  <td> 4</td>
+  <td>WERKS</td>
+  <td>4</td>
+  <td>X</td>
+  <td>WERKS_D</td>
+  <td>WERKS</td>
+  <td>CHAR</td>
+  <td>4</td>
+  <td>&nbsp;</td>
+  <td>Centro</td>
+</tr>
+<tr class="cell">
+  <td> 5</td>
+  <td>VKBUR</td>
+  <td>5</td>
+  <td>X</td>
+  <td>VKBUR</td>
+  <td>VKBUR</td>
+  <td>CHAR</td>
+  <td>4</td>
+  <td>&nbsp;</td>
+  <td>Oficina de ventas</td>
+</tr>
+<tr class="cell">
+  <td> 6</td>
+  <td>NOMBRE</td>
+  <td>6</td>
+  <td>&nbsp;</td>
+  <td>ZFI_ED_NOMCOM</td>
+  <td>&nbsp;</td>
+  <td>CHAR</td>
+  <td>100</td>
+  <td>&nbsp;</td>
+  <td>Nombre Comercial/Razon Social</td>
+</tr>
+<tr class="cell">
+  <td> 7</td>
+  <td>RAZON_SOCIAL</td>
+  <td>7</td>
+  <td>&nbsp;</td>
+  <td>ZFI_ED_RAZON</td>
+  <td>&nbsp;</td>
+  <td>CHAR</td>
+  <td>100</td>
+  <td>&nbsp;</td>
+  <td>Razon Social</td>
+</tr>
+<tr class="cell">
+  <td> 8</td>
+  <td>DIRECCION</td>
+  <td>8</td>
+  <td>&nbsp;</td>
+  <td>ZFI_ED_DIRCOM</td>
+  <td>&nbsp;</td>
+  <td>CHAR</td>
+  <td>120</td>
+  <td>&nbsp;</td>
+  <td>Direccion Fiscal</td>
+</tr>
+<tr class="cell">
+  <td> 9</td>
+  <td>DIR_COMER</td>
+  <td>9</td>
+  <td>&nbsp;</td>
+  <td>ZFI_ED_DIRCOME</td>
+  <td>&nbsp;</td>
+  <td>CHAR</td>
+  <td>120</td>
+  <td>&nbsp;</td>
+  <td>Dirección comercial</td>
+</tr>
+<tr class="cell">
+  <td>10</td>
+  <td>PAIS</td>
+  <td>10</td>
+  <td>&nbsp;</td>
+  <td>LAND1</td>
+  <td>LAND1</td>
+  <td>CHAR</td>
+  <td>3</td>
+  <td>&nbsp;</td>
+  <td>Clave de país</td>
+</tr>
+<tr class="cell">
+  <td>11</td>
+  <td>REGION</td>
+  <td>11</td>
+  <td>&nbsp;</td>
+  <td>ZFI_ED_REGION</td>
+  <td>&nbsp;</td>
+  <td>CHAR</td>
+  <td>30</td>
+  <td>&nbsp;</td>
+  <td>Region de centro segun Direccion fiscal</td>
+</tr>
+<tr class="cell">
+  <td>12</td>
+  <td>POBLACION</td>
+  <td>12</td>
+  <td>&nbsp;</td>
+  <td>ZFI_ED_POBLACION</td>
+  <td>&nbsp;</td>
+  <td>CHAR</td>
+  <td>45</td>
+  <td>&nbsp;</td>
+  <td>Poblacion de centro segun direccion fiscal</td>
+</tr>
+<tr class="cell">
+  <td>13</td>
+  <td>TELEFONOS</td>
+  <td>13</td>
+  <td>&nbsp;</td>
+  <td>ZFI_ED_TELEFONOS</td>
+  <td>&nbsp;</td>
+  <td>CHAR</td>
+  <td>50</td>
+  <td>&nbsp;</td>
+  <td>Telefonos</td>
+</tr>
+<tr class="cell">
+  <td>14</td>
+  <td>FAX</td>
+  <td>14</td>
+  <td>&nbsp;</td>
+  <td>ZFI_ED_FAX</td>
+  <td>&nbsp;</td>
+  <td>CHAR</td>
+  <td>20</td>
+  <td>&nbsp;</td>
+  <td>Fax</td>
+</tr>
+<tr class="cell">
+  <td>15</td>
+  <td>NIT</td>
+  <td>15</td>
+  <td>&nbsp;</td>
+  <td>ZFI_ED_NIT</td>
+  <td>&nbsp;</td>
+  <td>CHAR</td>
+  <td>20</td>
+  <td>&nbsp;</td>
+  <td>Nit de empresa</td>
+</tr>
+<tr class="cell">
+  <td>16</td>
+  <td>NRC</td>
+  <td>16</td>
+  <td>&nbsp;</td>
+  <td>ZFI_ED_NRC</td>
+  <td>&nbsp;</td>
+  <td>CHAR</td>
+  <td>20</td>
+  <td>&nbsp;</td>
+  <td>Numero Registro Contribuyente</td>
+</tr>
+<tr class="cell">
+  <td>17</td>
+  <td>CORREO</td>
+  <td>17</td>
+  <td>&nbsp;</td>
+  <td>AD_SMTPADR</td>
+  <td>AD_SMTPADR</td>
+  <td>CHAR</td>
+  <td>241</td>
+  <td>X</td>
+  <td>Dirección de correo electrónico</td>
+</tr>
+<tr class="cell">
+  <td>18</td>
+  <td>CORREOGEN</td>
+  <td>18</td>
+  <td>&nbsp;</td>
+  <td>ZED_CORREORECEP</td>
+  <td>ZDOM_CORREOGEN</td>
+  <td>CHAR</td>
+  <td>100</td>
+  <td>&nbsp;</td>
+  <td>CorreoGen.Recept</td>
+</tr>
+<tr class="cell">
+  <td>19</td>
+  <td>CODEXPORT</td>
+  <td>19</td>
+  <td>&nbsp;</td>
+  <td>ZED_CODEXPORT</td>
+  <td>CHAR30</td>
+  <td>CHAR</td>
+  <td>30</td>
+  <td>&nbsp;</td>
+  <td>Código de Exportador</td>
+</tr>
+<tr class="cell">
+  <td>20</td>
+  <td>REG_ISR</td>
+  <td>20</td>
+  <td>&nbsp;</td>
+  <td>ZED_REGISRSAT</td>
+  <td>CHAR100</td>
+  <td>CHAR</td>
+  <td>100</td>
+  <td>&nbsp;</td>
+  <td>Reg. ISR SAT</td>
+</tr>
+<tr class="cell">
+  <td>21</td>
+  <td>LEY_RET</td>
+  <td>21</td>
+  <td>&nbsp;</td>
+  <td>ZED_LEYRET</td>
+  <td>CHAR120</td>
+  <td>CHAR</td>
+  <td>120</td>
+  <td>&nbsp;</td>
+  <td>Leyenda Retenedora</td>
+</tr>
+<tr class="cell">
+  <td>22</td>
+  <td>CODIGO_ACTIVIDAD</td>
+  <td>22</td>
+  <td>&nbsp;</td>
+  <td>ZFEL_ED_00045</td>
+  <td>ZFEL_DM_00003</td>
+  <td>CHAR</td>
+  <td>5</td>
+  <td>X</td>
+  <td>FEL SV Codigo Actividad Emisor</td>
+</tr>
+<tr class="cell">
+  <td>23</td>
+  <td>APYKEYSV</td>
+  <td>23</td>
+  <td>&nbsp;</td>
+  <td>ZFEL_ED_00046</td>
+  <td>ZFEL_DM_00004</td>
+  <td>CHAR</td>
+  <td>250</td>
+  <td>X</td>
+  <td>ApiKey Emisor SV</td>
+</tr>
+<tr class="cell">
+  <td>24</td>
+  <td>REGIMENEXPO</td>
+  <td>24</td>
+  <td>&nbsp;</td>
+  <td>ZFEL_ED_00056</td>
+  <td>CHAR20</td>
+  <td>CHAR</td>
+  <td>20</td>
+  <td>&nbsp;</td>
+  <td>FEL SV - Regimen de Exportación</td>
+</tr>
+<tr class="cell">
+  <td>25</td>
+  <td>RECINTOFISCAL</td>
+  <td>25</td>
+  <td>&nbsp;</td>
+  <td>ZFEL_ED_00057</td>
+  <td>ZFEL_DM_00005</td>
+  <td>CHAR</td>
+  <td>2</td>
+  <td>&nbsp;</td>
+  <td>FEL SV - Elemento de Datos Recinto Fiscal</td>
+</tr>
+      </table>
+     </td>
+   </tr>
+   <tr>
+<td class="footer"></td>
+   </tr>
+</table>
+</body>
+</html>
